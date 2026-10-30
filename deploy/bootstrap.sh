@@ -62,7 +62,7 @@ for v in WP_SITE_URL WP_USER WP_APP_PASSWORD; do
   ok "$v presente"
 done
 [ -n "$(env_get LITELLM_API_KEY)" ] || warn "LITELLM_API_KEY vacío: se publicará sin imagen destacada"
-[ -n "$(env_get GCHAT_WEBHOOK_SADDOM)" ] || warn "GCHAT_WEBHOOK_SADDOM vacío: no habrá avisos a #sad-mex"
+[ -n "$(env_get GCHAT_WEBHOOK_SADMEX)" ] || warn "GCHAT_WEBHOOK_SADMEX vacío: no habrá avisos a #sad-mex"
 
 CRED_GOOGLE="${HOME}/ga4-credentials.json"
 [ -f "$CRED_GOOGLE" ] || warn "no encuentro la credencial de Google en $CRED_GOOGLE: GSC y GA4 no van a responder"

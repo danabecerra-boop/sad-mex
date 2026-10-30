@@ -101,7 +101,7 @@ Variables que el pipeline **usa de verdad** (comprobado leyendo los scripts):
 ```
 WP_SITE_URL, WP_USER, WP_APP_PASSWORD      ← publicar por REST
 LITELLM_API_KEY                             ← imágenes por el gateway
-GCHAT_WEBHOOK_SADDOM                         ← avisos
+GCHAT_WEBHOOK_SADMEX                         ← avisos
 AHREFS_API_KEY / MCP_AHREFS_API_KEY         ← keywords
 ```
 

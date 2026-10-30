@@ -23,7 +23,7 @@ log() { printf '[sad-mex] %s\n' "$*"; }
 ENV_FILE="$SAD_MEX_HOME/.env"
 : > "$ENV_FILE.chunks"
 for k in WP_USER WP_APP_PASSWORD WP_SITE_URL WP_AUTH_HEADER \
-         GCHAT_WEBHOOK_SADDOM \
+         GCHAT_WEBHOOK_SADMEX \
          LITELLM_API_KEY LITELLM_BASE_URL \
          SAD_MEX_AUTOPUBLICAR_HASTA \
          GA4_CREDENTIALS_PATH GSC_SITE GSC_PREFIX; do
@@ -36,7 +36,7 @@ log "variables escritas en .env: $(grep -c '=' "$ENV_FILE" || true)"
 
 # Aviso explícito de lo que falta: un pipeline sin webhook no avisa, y eso no se nota hasta que
 # nadie se entera de nada.
-for k in WP_USER WP_APP_PASSWORD GCHAT_WEBHOOK_SADDOM LITELLM_API_KEY; do
+for k in WP_USER WP_APP_PASSWORD GCHAT_WEBHOOK_SADMEX LITELLM_API_KEY; do
     eval "v=\${$k:-}"
     [ -z "$v" ] && log "AVISO: $k sin valor — esa función no va a operar"
 done
