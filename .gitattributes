@@ -1,0 +1,5 @@
+# Los .sh viajan con LF: con CRLF el contenedor falla con "$'': command not found"
+*.sh text eol=lf
+*.py text eol=lf
+Dockerfile text eol=lf
+bin/py text eol=lf
