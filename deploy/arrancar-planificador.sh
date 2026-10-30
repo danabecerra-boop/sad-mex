@@ -9,6 +9,10 @@
 set -u
 cd "${SAD_MEX_HOME:-/opt/sad-mex}" 2>/dev/null || { echo "FALLA: no existe ${SAD_MEX_HOME:-/opt/sad-mex}"; exit 1; }
 
+# El gateway hereda el entorno del proceso que lo lanza: si la llave del proveedor no está
+# exportada, el modelo de los jobs responde 401 «Virtual Key expected... no-key-configured».
+if [ -f .env ]; then set -a; . ./.env; set +a; fi
+
 # Solo el latido CON número vale: el mensaje de error también dice «ticker heartbeat».
 vivo() { hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; }
 

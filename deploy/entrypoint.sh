@@ -50,15 +50,17 @@ if [ -n "${LITELLM_API_KEY:-}" ]; then
     grep -q '^LITELLM_API_KEY=' /opt/data/.env 2>/dev/null || \
         printf 'LITELLM_API_KEY=%s\n' "$LITELLM_API_KEY" >> /opt/data/.env
 fi
-if [ ! -f /opt/data/config.yaml ]; then
-    cat > /opt/data/config.yaml <<YAML
+# Se reescribe en cada arranque: es configuración derivada de las variables, no un archivo que se
+# edite a mano. Antes se creaba solo si faltaba y salía SIN api_key, así que el proveedor recibía el
+# marcador de relleno y respondía «LiteLLM Virtual Key expected. Received=no-key-configured» (401).
+cat > /opt/data/config.yaml <<YAML
 model:
   default: "${SAD_MEX_MODEL:-deepseek/deepseek-v4-flash}"
   provider: "custom"
   base_url: "${LITELLM_BASE_URL:-https://alegra-litellm.alegra.com/v1}"
+  api_key: "${LITELLM_API_KEY}"
 YAML
-    log "config de modelo creada (primer arranque)"
-fi
+log "config de modelo escrita (incluye api_key: sin ella el proveedor da 401)"
 
 # --- 2. Estado de trabajo ------------------------------------------------------------------
 mkdir -p "$SAD_MEX_HOME/data/inbox" "$SAD_MEX_HOME/data/drafts" "$SAD_MEX_HOME/data/auditoria" \
