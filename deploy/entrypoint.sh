@@ -116,9 +116,24 @@ if command -v hermes >/dev/null 2>&1; then
             if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
                 log "planificador activo por el backend — $(hermes cron status 2>/dev/null | grep -i "ticker heartbeat" | head -1 | sed 's/^ *//')"
             else
-                log "AVISO: no hay planificador; los jobs no van a dispararse"
-                tail -3 /var/log/sad-mex-gateway.log 2>/dev/null | sed 's/^/  gw: /'
-                tail -3 /var/log/sad-mex-serve.log 2>/dev/null | sed 's/^/  serve: /'
+                # Tercera vía, la que no depende de ningún servicio: un tick propio cada minuto.
+                # `hermes cron tick` ejecuta lo que esté vencido, así que con este bucle los jobs
+                # corren igual aunque el gateway no arranque en el contenedor.
+                log "arrancando tick propio cada 60 s"
+                (
+                    while true; do
+                        hermes cron tick >>/var/log/sad-mex-tick.log 2>&1
+                        sleep 60
+                    done
+                ) &
+                sleep 3
+                if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
+                    log "planificador activo por tick propio"
+                else
+                    log "AVISO: sin latido del planificador; revisar /var/log/sad-mex-tick.log"
+                    tail -3 /var/log/sad-mex-tick.log 2>/dev/null | sed 's/^/  tick: /'
+                    tail -3 /var/log/sad-mex-gateway.log 2>/dev/null | sed 's/^/  gw: /'
+                fi
             fi
         fi
     fi
