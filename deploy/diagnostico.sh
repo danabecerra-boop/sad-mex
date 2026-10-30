@@ -61,6 +61,18 @@ echo "  jobs de SAD MEX: $n_jobs (se esperan 8)"
 malos=$(hermes cron list 2>/dev/null | grep "Workdir:" | grep -vc "/opt/sad-mex")
 [ "$malos" -eq 0 ] || { echo "  ✗ $malos job(s) con Workdir distinto de /opt/sad-mex"; fallas=$((fallas+1)); }
 
+# --- 4bis. planificador
+echo
+echo "--- 4bis. planificador de cron"
+lat=$(hermes cron status 2>/dev/null | grep -i "ticker heartbeat" | head -1 | sed 's/^ *//')
+if [ -n "$lat" ]; then
+    echo "  ✓ $lat"
+else
+    echo "  ✗ sin latido: los jobs no se disparan y «hermes cron run» falla"
+    hermes cron status 2>/dev/null | sed 's/^/    /'
+    fallas=$((fallas+1))
+fi
+
 # --- 5. pre-vuelo y modelo ----------------------------------------------------------------
 echo
 echo "--- 5. pre-vuelo"

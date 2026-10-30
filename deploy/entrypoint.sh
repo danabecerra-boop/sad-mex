@@ -87,6 +87,29 @@ else
     log "AVISO: no encuentro el CLI de Hermes; los jobs no se registran"
 fi
 
-# --- 4. s6 ---------------------------------------------------------------------------------
+# --- 4. planificador -----------------------------------------------------------------------
+# El ticker de cron vive DENTRO del gateway. En un contenedor no hay systemd que lo levante, así
+# que `hermes cron run` responde «Scheduler is not ready» y los jobs no se disparan nunca: se ven
+# programados y activos, y no corren. Se lanza aquí, en segundo plano, y se comprueba el latido.
+if command -v hermes >/dev/null 2>&1; then
+    if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
+        log "planificador ya activo"
+    else
+        nohup hermes gateway run >/var/log/sad-mex-gateway.log 2>&1 &
+        i=0
+        while [ "$i" -lt 30 ]; do
+            hermes cron status 2>/dev/null | grep -qi "ticker heartbeat" && break
+            i=$((i+1)); sleep 2
+        done
+        if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
+            log "planificador activo — $(hermes cron status 2>/dev/null | grep -i "ticker heartbeat" | head -1 | sed 's/^ *//')"
+        else
+            log "AVISO: el planificador no dio latido en 60s; los jobs no van a dispararse"
+            tail -3 /var/log/sad-mex-gateway.log 2>/dev/null | sed 's/^/  /'
+        fi
+    fi
+fi
+
+# --- 5. s6 ---------------------------------------------------------------------------------
 log "arrancando el árbol de supervisión"
 exec /init /opt/hermes/docker/main-wrapper.sh "$@"
