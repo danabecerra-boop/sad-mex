@@ -35,7 +35,7 @@ echo "== variables en .env"
 echo "  $(grep -c '=' .env 2>/dev/null || echo 0) (se esperan 11)"
 
 echo
-if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
+if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
     echo "===================== PLANIFICADOR VIVO ====================="
 else
     echo "===================== SIN PLANIFICADOR ====================="

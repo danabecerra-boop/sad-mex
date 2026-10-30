@@ -92,17 +92,17 @@ fi
 # que `hermes cron run` responde «Scheduler is not ready» y los jobs no se disparan nunca: se ven
 # programados y activos, y no corren. Se lanza aquí, en segundo plano, y se comprueba el latido.
 if command -v hermes >/dev/null 2>&1; then
-    if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
+    if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
         log "planificador ya activo"
     else
         nohup hermes gateway run >/var/log/sad-mex-gateway.log 2>&1 &
         i=0
         while [ "$i" -lt 30 ]; do
-            hermes cron status 2>/dev/null | grep -qi "ticker heartbeat" && break
+            hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]" && break
             i=$((i+1)); sleep 2
         done
-        if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
-            log "planificador activo — $(hermes cron status 2>/dev/null | grep -i "ticker heartbeat" | head -1 | sed 's/^ *//')"
+        if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
+            log "planificador activo — $(hermes cron status 2>/dev/null | grep -iE "ticker heartbeat: *[0-9]" | head -1 | sed 's/^ *//')"
         else
             # Segunda vía: el backend (`hermes serve`) también lleva el ticker en proceso. Se prueba
             # solo si el gateway no dio latido, para no tener dos planificadores compitiendo.
@@ -110,11 +110,11 @@ if command -v hermes >/dev/null 2>&1; then
             nohup hermes serve --port 0 >/var/log/sad-mex-serve.log 2>&1 &
             j=0
             while [ "$j" -lt 20 ]; do
-                hermes cron status 2>/dev/null | grep -qi "ticker heartbeat" && break
+                hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]" && break
                 j=$((j+1)); sleep 2
             done
-            if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
-                log "planificador activo por el backend — $(hermes cron status 2>/dev/null | grep -i "ticker heartbeat" | head -1 | sed 's/^ *//')"
+            if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
+                log "planificador activo por el backend — $(hermes cron status 2>/dev/null | grep -iE "ticker heartbeat: *[0-9]" | head -1 | sed 's/^ *//')"
             else
                 # Tercera vía, la que no depende de ningún servicio: un tick propio cada minuto.
                 # `hermes cron tick` ejecuta lo que esté vencido, así que con este bucle los jobs
@@ -127,7 +127,7 @@ if command -v hermes >/dev/null 2>&1; then
                     done
                 ) &
                 sleep 3
-                if hermes cron status 2>/dev/null | grep -qi "ticker heartbeat"; then
+                if hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; then
                     log "planificador activo por tick propio"
                 else
                     log "AVISO: sin latido del planificador; revisar /var/log/sad-mex-tick.log"

@@ -64,7 +64,7 @@ malos=$(hermes cron list 2>/dev/null | grep "Workdir:" | grep -vc "/opt/sad-mex"
 # --- 4bis. planificador
 echo
 echo "--- 4bis. planificador de cron"
-lat=$(hermes cron status 2>/dev/null | grep -i "ticker heartbeat" | head -1 | sed 's/^ *//')
+lat=$(hermes cron status 2>/dev/null | grep -iE "ticker heartbeat: *[0-9]" | head -1 | sed 's/^ *//')
 if [ -n "$lat" ]; then
     echo "  ✓ $lat"
 else
