@@ -46,10 +46,18 @@ fi
 # --- 4. jobs registrados ------------------------------------------------------------------
 echo
 echo "--- 4. jobs de cron"
-hermes cron list 2>/dev/null | grep -E "Name:|Workdir:" | sed 's/^ */  /' | paste - - 2>/dev/null | sed 's/  */ /g'
-n_jobs=$(hermes cron list 2>/dev/null | grep -c "Name: *sad-mex-")
+lista=$(hermes cron list 2>/dev/null)
+for j in ingesta plan producir fuentes reporte diario auditor vigia; do
+    if printf '%s' "$lista" | grep -q "Name: *sad-mex-$j\$"; then
+        printf '  ✓ sad-mex-%s
+' "$j"
+    else
+        printf '  ✗ sad-mex-%s NO existe
+' "$j"; fallas=$((fallas+1))
+    fi
+done
+n_jobs=$(printf '%s' "$lista" | grep -c "Name: *sad-mex-")
 echo "  jobs de SAD MEX: $n_jobs (se esperan 8)"
-[ "$n_jobs" -ge 8 ] || fallas=$((fallas+1))
 malos=$(hermes cron list 2>/dev/null | grep "Workdir:" | grep -vc "/opt/sad-mex")
 [ "$malos" -eq 0 ] || { echo "  ✗ $malos job(s) con Workdir distinto de /opt/sad-mex"; fallas=$((fallas+1)); }
 
