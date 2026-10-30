@@ -14,7 +14,7 @@ FROM nousresearch/hermes-agent:stable
 
 ENV SAD_MEX_HOME=/opt/sad-mex \
     PYTHONUNBUFFERED=1 \
-    TZ=America/Santo_Domingo
+    TZ=America/Mexico_City
 
 WORKDIR /opt/sad-mex
 

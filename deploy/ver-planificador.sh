@@ -9,10 +9,24 @@ set -u
 cd "${SAD_MEX_HOME:-/opt/sad-mex}" 2>/dev/null || { echo "FALLA: no existe ${SAD_MEX_HOME:-/opt/sad-mex}"; exit 1; }
 
 echo "== código en el contenedor"
-if grep -q "sad-mex-tick.log" deploy/entrypoint.sh 2>/dev/null; then
-    echo "  ✓ entrypoint nuevo (trae el tick propio)   commit esperado: 9c64a52"
+# Marcadores por versión: el más nuevo es el que importa. Si falta el de arranque, la imagen es
+# anterior al commit que lo añadió y todo lo demás se lee mal.
+if grep -q "sad-mex-arranque.log" deploy/entrypoint.sh 2>/dev/null; then
+    echo "  ✓ entrypoint al día (marca de arranque presente)"
+elif grep -q "sad-mex-tick.log" deploy/entrypoint.sh 2>/dev/null; then
+    echo "  ! entrypoint anterior: trae el tick pero no la marca de arranque → falta redeploy"
 else
     echo "  ✗ entrypoint VIEJO: la imagen no se reconstruyó con el último commit"
+fi
+echo "  mtime: $(date -r deploy/entrypoint.sh '+%Y-%m-%d %H:%M' 2>/dev/null || echo '?')"
+
+echo
+echo "== ¿corrió el entrypoint?"
+if [ -f /var/log/sad-mex-arranque.log ]; then
+    tail -3 /var/log/sad-mex-arranque.log | sed 's/^/  /'
+else
+    echo "  ✗ no hay /var/log/sad-mex-arranque.log: el entrypoint NUNCA se ejecutó"
+    echo "    (o la imagen es anterior al commit que escribe esa marca)"
 fi
 
 echo
