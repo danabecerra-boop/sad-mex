@@ -17,6 +17,8 @@ export SAD_MEX_HOME
 
 log() { printf '[sad-mex] %s\n' "$*"; }
 
+. "$SAD_MEX_HOME/deploy/marca-arranque.sh" 2>/dev/null || true
+
 # --- 1. .env desde el entorno --------------------------------------------------------------
 # Se escribe completo cada arranque: así, si una variable cambia en Coolify, el contenedor la toma
 # sin reconstruir la imagen. Se listan solo las claves que el pipeline lee.

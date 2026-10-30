@@ -11,7 +11,7 @@ cd "${SAD_MEX_HOME:-/opt/sad-mex}" 2>/dev/null || { echo "FALLA: no existe ${SAD
 echo "== código en el contenedor"
 # Marcadores por versión: el más nuevo es el que importa. Si falta el de arranque, la imagen es
 # anterior al commit que lo añadió y todo lo demás se lee mal.
-if grep -q "sad-mex-arranque.log" deploy/entrypoint.sh 2>/dev/null; then
+if grep -q "marca-arranque.sh" deploy/entrypoint.sh 2>/dev/null; then
     echo "  ✓ entrypoint al día (marca de arranque presente)"
 elif grep -q "sad-mex-tick.log" deploy/entrypoint.sh 2>/dev/null; then
     echo "  ! entrypoint anterior: trae el tick pero no la marca de arranque → falta redeploy"
