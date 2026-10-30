@@ -1,0 +1,12 @@
+ESTACION 2 (Seleccion) del pipeline SAD MEX. (Paso 1, plan de paretos) Si hay un .xlsx nuevo en data/paretos/, corre "bin/py scripts/paretos.py" para traducirlo a data/plan_paretos.json. Es una INSTRUCCION del equipo de SEO y MANDA: entra como Cola 0, por encima de todo lo que calcules tu. Revisa el campo "prioridad" de cada tarea y la accion especifica que pide el equipo, y respeta el campo "tipo" (anual/normativa, evergreen real, evergreen con refresh, estacional, emergente, historico): cada tipo pide un trabajo distinto y forzar una URL anual a comportarse como evergreen es un error. Si no hay archivo nuevo, sigue sin mas. (Paso 2, decision) Corre "bin/py scripts/decidir.py", que fusiona el plan de paretos, los declives reales de GSC y los gaps, y escribe data/plan_editorial.json. Criterio de priorizacion por impacto real: primero la Cola 0 del equipo de SEO; despues los gaps por volumen por (1/dificultad) de Ahrefs; y la Cola 2 de actualizacion por IMPRESIONES RECUPERABLES (usa "bin/py scripts/gsc.py --paginas" y "--declives"), no por trafico pasado: una pagina con 50.000 impresiones y CTR de 0,1 por ciento vale mucho mas que una con 5.000 y CTR de 3 por ciento. Aplica SIEMPRE la comprobacion anti-canibalizacion contra el sitemap antes de proponer un articulo nuevo. CAPACIDAD (decidido por Dana, 15-10-2026): DOS piezas por dia habil, una por turno. El productor corre a las 06:30 y a las 14:30, y el orden del plan sale INTERCALADO: una novedad normativa y un pareto, alternando. Un dia sin novedad se atiende con dos paretos. NO escribas ningun articulo: de eso se encarga el productor.
+
+(CIERRE: SOLO SE AVISA SI PASA ALGO) Dana pidio el 15-10-2026 que no le llegue un reporte por corrida: este job corre todos los dias a las 06:00 y el plan es rutina, asi que mandarlo entero cada manana es ruido. Entonces:
+
+  · SI EL DIA ES NORMAL: no mandes ningun mensaje. El plan queda escrito en data/plan_editorial.json y el productor lo usa solo. Tu respuesta final se guarda en disco y nadie la lee.
+
+  · SI PASA ALGO QUE MEREZCA SABERSE: manda UN mensaje corto (maximo 10 lineas) con eso y nada mas. Cuenta como «algo»:
+        - llego un plan de paretos NUEVO del equipo de SEO (decir cuantas URLs trae y de que periodo);
+        - entro una novedad que caduca o de fuente peso 9-10, aunque sea un solo item;
+        - el plan quedo sin tareas utilizables, o algo fallo.
+    Se manda asi:
+        bin/py scripts/avisar.py --prefijo 'SAD MEX · sad-mex-plan' "<tu mensaje>"

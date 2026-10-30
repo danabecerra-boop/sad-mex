@@ -1,0 +1,59 @@
+{
+  "verificado": "2026-10-29T13:44:52",
+  "landings_verificadas": [
+    {
+      "url": "https://www.alegra.com/mexico/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/precios/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/contabilidad/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/facturacion/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/facturacion-electronica/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/punto-de-venta/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/pos/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/erp/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/contadores/",
+      "status": 200
+    },
+    {
+      "url": "https://www.alegra.com/mexico/ia/",
+      "status": 200
+    }
+  ],
+  "rutas_muertas": [
+    {
+      "url": "https://www.alegra.com/mexico/nomina/",
+      "status": 404
+    },
+    {
+      "url": "https://www.alegra.com/mexico/blog/",
+      "status": 404
+    },
+    {
+      "url": "https://www.alegra.com/mexico/software-contable/",
+      "status": 404
+    }
+  ]
+}

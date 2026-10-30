@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+*-credentials.json
+.git
+.githooks
+logs/
+data/drafts/
+data/auditoria/*.json
+data/estado.json
+data/plan_editorial.json
+data/plan_del_dia.json
+data/imagenes/
+tmp/
+__pycache__/
+*.pyc
+docs/

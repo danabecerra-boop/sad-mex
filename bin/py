@@ -1,0 +1,25 @@
+#!/usr/bin/env sh
+# ---------------------------------------------------------------------------
+# Intérprete de Python del proyecto IE CRI.
+#
+# Por qué existe: en Linux suele haber solo `python3` y en Windows solo `python`.
+# Los prompts de los jobs invocan este envoltorio y no el binario directo, así que el
+# pipeline corre igual en la PC de Dana y en el VPS sin cambiar nada.
+#
+# Uso:  bin/py scripts/pipeline.py --tarea task_003
+#
+# Ojo: NO alcanza con `command -v`. En Windows, `python3` existe como alias falso de la
+# Microsoft Store —está en el PATH y falla al ejecutarse—. Hay que PROBAR que el intérprete
+# corre, no solo que el nombre resuelve.
+# ---------------------------------------------------------------------------
+for CANDIDATO in python3 python; do
+  if command -v "$CANDIDATO" >/dev/null 2>&1; then
+    if "$CANDIDATO" -c "import sys" >/dev/null 2>&1; then
+      exec "$CANDIDATO" "$@"
+    fi
+  fi
+done
+
+echo "ERROR: no hay un Python que funcione en el PATH (se probaron python3 y python)" >&2
+echo "       En Windows, revisá Configuración > Aplicaciones > Alias de ejecución." >&2
+exit 127

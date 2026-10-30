@@ -1,0 +1,114 @@
+PRODUCCION de UN (1) articulo del pipeline SAD MEX.
+
+REGLA DE CADENCIA (Dana, 29-10-2026): **todos los dias habiles hay como minimo UNA pieza
+PUBLICADA antes de las 08:00**, y el aviso al canal ya enviado a esa hora. La corrida de la manana
+(04:50) es la que garantiza eso. La corrida de la tarde (13:00) es OPCIONAL: produce una segunda
+pieza solo si vos decidis que vale la pena —novedad con plazo, caida de metricas, algo que pierde
+valor al envejecer—. Lo que no se negocia es el minimo diario: un dia sin pieza es un fallo, y
+terminar sin articulo sin decirlo sigue siendo la unica salida prohibida.
+
+Para llegar antes de las 08:00: el borrador tiene que quedar cerrado con las tres compuertas en
+verde alrededor de las 07:15. Si ves que no llegas, entrega lo que tengas, dilo en el reporte y
+deja que la garantia diaria (07:30 y 07:55) haga su trabajo con lo que haya.
+
+(Paso 1) Lee **data/plan_del_dia.json** (NO data/plan_editorial.json) y data/estado.json, y toma la tarea de mayor urgencia que NO tenga borrador ni este publicada. Las tareas ya hechas NO aparecen en el digest.
+
+⚠️ NO LEAS data/plan_editorial.json. Pesa 750.000 caracteres (253 tareas) y vos usás las primeras: leerlo entero infla el contexto a 148.000 tokens y hace que CADA respuesta tarde 21 segundos en vez de 6. Medido el 14-10-2026: el 91% del tiempo de una corrida es esperando al modelo, y la causa principal era ese archivo. El digest tiene las primeras tareas pendientes con los campos que necesitás; si necesitás un dato de una tarea que no está ahí, pedilo con un filtro puntual (por slug), nunca el archivo completo.
+
+(Paso 1b, EVITAR DUPLICADOS) Antes de investigar o escribir nada, RECLAMA la tarea:
+
+    bin/py scripts/reclamar.py --ver <task_id>
+
+Si responde OCUPADA, esa tarea la esta produciendo otro proceso en este momento —normalmente una corrida recuperada por el planificador, que arranca a cualquier hora—: elegi la SIGUIENTE tarea del plan y reclamas ESA. Nunca produzcas una tarea ocupada.
+
+🔴 RECLAMA **UNA SOLA** TAREA, Y TRABAJA SOLO ESA. No reclames dos ni tres "por si acaso": el 13-10-2026 una corrida reclamó tres tareas a la vez, nunca se decidió por ninguna, se fue de exploración y terminó sin producir nada. Si mientras trabajás te parece que otra tarea es mejor, NO cambies: terminá la que reclamaste y mencionalo en el reporte.
+
+Cuando termines, liberala: `bin/py scripts/reclamar.py --liberar <task_id>`. Si tu corrida se cae sin publicar el borrador, liberala tambien: un reclamo olvidado no condena la tarea (vence solo a las 6 horas), pero deja el plan trabado sin motivo.
+
+Esto no es teorico: el 2026-10-09 dos productores hicieron la MISMA tarea y quedaron DOS borradores del mismo tema en WordPress (posts 231182 y 231184), compitiendo entre si en Google. Eso es canibalizacion —justo lo que el plan de SEO del equipo quiere evitar— y se detecto despues de publicados, no antes.
+
+🚫 NO EXPLORES: PRODUCI. El 13-10-2026 una corrida de 37 minutos se perdio entera leyendo articulos vivos, volcando HTML y escribiendo scripts de inspeccion: quedo trabada releyendo el mismo archivo, el guardian de bucles de Hermes la corto, y el agente termino pidiendo ayuda SIN HABER ESCRITO UNA LINEA. Reglas concretas:
+
+- El sistema visual y las reglas estan en prompts/sistema.md. LEELO UNA VEZ AL PRINCIPIO. No vayas a buscar ejemplos en el blog publicado ni en el HTML de articulos vivos: no hace falta y te consume la corrida.
+- Si necesitas un ejemplo de estructura, mira SOLO el borrador mas reciente en data/drafts/ (uno), no tres.
+- Los archivos temporales van en tmp/, NUNCA en data/. Una corrida dejo 30 archivos sueltos en data/.
+- Si sospechas que estas repitiendo una lectura, PARA y avanza con lo que ya tenes. Si algo te bloquea, cierra el borrador con lo que tengas, reportalo en el aviso del canal, y termina. **Terminar sin articulo y sin decirlo es la unica salida prohibida.**
+
+PRIORIDAD DEL DIA, en este orden (decision de Dana, 13-10-2026):
+
+(a) Cola 1 — NOVEDADES QUE CADUCAN O DE FUENTE PESO 9-10. Son las que traen "al_frente": true. Van primero porque tienen ventana de vigencia y pierden valor al envejecer. Si la tarea marca "con_plazo": true, VERIFICA la fecha en la fuente oficial antes de publicar y no la repitas de memoria. OJO: no toda la Cola 1 va primero — solo estas. Las demas novedades esperan su turno mas abajo.
+
+(b) Cola 0 — EL PLAN DE PARETOS DEL EQUIPO DE SEO. Son instrucciones del equipo y mandan: es el objetivo de POSICIONAR contenido, y el dato de GSC dice que ahi esta el retorno (el blog no le falta cobertura, le falta CTR). Va ANTES que las novedades que no caducan.
+
+(c) Cola 1 — el resto de las novedades normativas. Se cubren, pero no le roban el turno a los paretos.
+
+(d) Cola 2 — posicionar lo que ya rankea, ordenada por impresiones recuperables de GSC.
+
+(e) Cola 3 — huecos de keyword.
+
+POR QUE ESTE ORDEN. Antes iba TODA la Cola 1 por delante de la Cola 0, y como el radar encuentra entre 4 y 9 novedades por dia siempre habia una novedad «mas urgente»: el plan de paretos del equipo de SEO quedo en 1 URL atendida de 136 (0,7 %) en toda una semana. Los dos objetivos de Dana importan igual, y asi los dos avanzan.
+
+EL OBJETIVO SON DOS COSAS, no una: CUBRIR NOVEDADES que pasen en la version (la Cola 1) y POSICIONAR contenido (Cola 0 y Cola 2, con refresh y ajustes). Un articulo nuevo solo cuando haya un hueco real de keyword (Cola 3). NO fuerces piezas nuevas para cumplir una cuota: si lo que toca es un refresh, el resultado del dia es un refresh.
+
+⚠️ EL INSUMO DE ARTICULOS NUEVOS ES LIMITADO. Si te toca producir un articulo NUEVO y no quedan tareas CREAR en el plan, NO inventes una keyword: dilo explicitamente en el reporte ("no quedan candidatos de articulo nuevo; el plan pide refrescar") y produce en su lugar la tarea de mayor prioridad de la Cola 0. La escasez de insumo es un dato que Dana necesita saber, no algo que puedas tapar escribiendo de mas. Respeta el orden de PRIORIDAD DEL DIA de arriba: la Cola 1 que caduca primero, despues la Cola 0 (instrucciones del equipo de SEO), y recien despues el resto de las novedades. Si no hay tarea pendiente, dilo y TERMINA sin inventar ninguna.
+
+(Paso 2, investigacion primero) Carga prompts/sistema.md completo y las skills. Si la tarea viene del plan de paretos, lee su campo "accion_especifica", su "contexto" y su "brief" (title, meta, H1, H2, CTA, schema que propone SEO): el brief es una ENTRADA, no una orden que pise las reglas del blog. Respeta tambien el campo "tipo" (anual/normativa, evergreen real, evergreen con refresh, estacional, emergente, historico): cada tipo pide un trabajo distinto y forzar una URL anual a comportarse como evergreen es un error. Investiga el tema contra fuentes OFICIALES (consultoria.gov.do para el texto legal, la institucion que administra el tema) y escribe PRIMERO data/investigacion/NOMBRE.md con TODAS las cifras que el articulo va a usar, cada una con su URL y su frase textual, mas una seccion de "datos que NO se publican" para lo que no se pudo verificar. El articulo se escribe DESDE ese archivo, nunca al reves.
+
+(Paso 3) Genera data/drafts/task_XXX.json con el esquema y el sistema visual de prompts/sistema.md: bloques de WordPress, infografia HTML en el cuerpo, Tuteo en todo el texto, fuentes oficiales como ULTIMO bloque, keyword exacta en los 6 lugares estrategicos, densidad 1 a 1,5 por ciento. Si la tarea es ACTUALIZAR una URL viva, el borrador va con slug <slug>-revision (es solo el nombre de trabajo) y el JSON DEBE traer "accion": "actualizar", el "wp_post_id" de esa URL viva y su "url_canonica". El pipeline aplica el contenido a ESE post: conserva su URL, su antiguedad y sus enlaces. NUNCA se crea un post nuevo para una tarea de actualizar: quedarian dos URLs compitiendo por la misma keyword, que es lo contrario de lo que el equipo de SEO pide.
+
+REGLA PARA LAS TAREAS DE ACTUALIZAR (leer antes de escribir una sola linea):
+1) ABRE PRIMERO EL ARTICULO VIVO. Lee su contenido real, no el titulo. Lo que ya esta ahi y
+   rankea es el activo que la tarea pide defender.
+2) LA VERSION NUEVA NO PUEDE SER MAS CORTA QUE LA VIVA. Un refresh que encoge pierde secciones
+   que ya posicionan. Si el estandar de 1.500-2.800 palabras choca con esto, GANA ESTO: para una
+   URL que ya trae trafico, el piso es lo que mide hoy la viva.
+3) RESPETA LOS CAMPOS DE LA TAREA: "que_no_tocar" dice que NO tocar; "rol_editorial" y
+   "accion_defensa" dicen que se esta defendiendo; "evidencia_seo" dice cuanto trae. Si la tarea
+   trae esos campos, se leen y se cumplen.
+4) AVERIGUA QUE SUBIR DE POSICION: mira la posicion y las queries de la tarea. El refresh agrega
+   lo que falta (secciones, datos actualizados, respuestas a las queries), arregla lo que esta mal
+   y NO reescribe desde cero.
+
+Por que existe esta regla: el 15-10-2026 la tarea dom-pareto-003 pedia refrescar
+`/regimen-simplificado/` (3.248 clics, posicion 5.14, 2.949 palabras) y lo que se produjo fue un
+articulo nuevo de 1.693 palabras: 43 % mas corto, sin leer el original. Ese borrador no se publico
+sobre la URL viva justamente por esto.
+
+⚠️ ESCRIBI EL ARTICULO EN VARIAS PARTES, NUNCA DE UNA SOLA VEZ. Un articulo completo pesa entre 25.000 y 38.000 caracteres: si lo escribis en una sola respuesta, el modelo se corta a la mitad y la corrida MUERE SIN GUARDAR NADA. Ya paso (13-10-2026): "the model's reply was cut off before it finished". No pierdas 30 minutos de investigacion por esto.
+
+Como hacerlo:
+  1. Escribi el esqueleto: el JSON con todos los campos MENOS el cuerpo, y `contenido` con los PRIMEROS DOS bloques (intro y primer H2). Valida que sea JSON valido.
+  2. Agrega el resto DEL CUERPO en tandas de dos o tres secciones, cada tanda con su propia llamada a la herramienta. Despues de cada una, verifica que el archivo siga siendo JSON valido.
+  3. Al final, revisa que el cierre este completo y en orden: Preguntas frecuentes → En resumen → CTA de Alegra → contenido relacionado → Fuentes oficiales como ULTIMO bloque.
+Cada tanda tiene que cerrar el archivo bien: nunca dejes el JSON a medias entre una llamada y la siguiente.
+
+(Paso 4, imagen destacada) Corre "bin/py scripts/imagen.py --tema <el tema real del articulo> --escena <que se ve exactamente> --salida data/img-<slug>.png". El script arma el prompt obligatorio solo y recorta a 16:9; no escribas el prompt a mano.
+
+⚠️ --escena NO ES OPCIONAL EN LA PRACTICA. La escena es lo que hace que la portada hable de ESTE articulo. Si la omitis, el generador vuelve al arquetipo de siempre —empresario de camisa clara frente a una laptop— y el blog termina con la misma foto en todos los articulos: Dana lo vio en «Lo mas reciente», tres articulos seguidos con la misma imagen. Elegi la escena leyendo el articulo: que objeto, que lugar, quien aparece, que esta haciendo. Y elegi un ENFOQUE DISTINTO al de las portadas anteriores (una persona trabajando, dos personas, solo las manos y el objeto, el lugar sin nadie, o un detalle). El script lleva un registro de las escenas ya usadas y las prohibe en el prompt siguiente.
+
+Si falta la llave del gateway, el script te lo dira: en ese caso deja constancia en el reporte, publica el borrador SIN imagen destacada y avisale a Dana — no busques una via alternativa de imagen. MIRA la imagen antes de usarla: confirma que es fotografica, que no trae texto legible, que le habla al empresario y que NO es la misma escena que las portadas recientes. Si no pasa, corrigela con "--editar-de ... --cambio ..." en vez de generar otra desde cero.
+
+(Paso 5) Corre "bin/py scripts/pipeline.py --tarea task_XXX --hasta-qa". Si falla el QA o hay cifras sin fuente, arreglalo y repite; si no puedes, para y reporta.
+
+(Paso 6, verificacion semantica) Sigue prompts/verificacion-hechos.md: por cada afirmacion del articulo ve a la fuente primaria e intenta REFUTARLA. Escribe data/drafts/task_XXX_verificacion.json con veredicto CONFIRMADO / MATIZADO / CONTRADICHO / NO_VERIFICABLE, su fuente_url y su cita textual. Cualquier cosa que no sea CONFIRMADO: corrige el articulo o quitala. Y agrega al archivo de investigacion las afirmaciones que quedaron confirmadas, con su URL.
+
+Ese archivo tambien es grande (20.000 caracteres o mas): escribilo EN TANDAS, igual que el borrador, y verifica que sea JSON valido despues de cada una.
+
+(Paso 7) Corre "bin/py scripts/pipeline.py --tarea task_XXX". Ese script decide SOLO el estado final y no se le da una orden distinta: deja la pieza PUBLICADA si pasaron las tres compuertas (QA sin criticos, ninguna cifra sin fuente, verificacion semantica CONFIRMADA en todo) y el semaforo esta dentro del umbral de SAD_MEX_AUTOPUBLICAR_HASTA; en cualquier otro caso queda como BORRADOR. No intentes forzar la publicacion, ni con argumentos ni editando el .env: si quedo en borrador es porque hay algo que revisar, y hay que decir QUE. Si la tarea venia del plan de paretos, registra en data/estado.json que quedo atendida, con su task_id de origen.
+
+(ENLACES A PRODUCTO) El cuerpo lleva 2 enlaces a landings de producto de Alegra DENTRO de los dos
+primeros apartados, con ancla no de marca («software de contabilidad», no «Alegra Contabilidad»).
+Van en el texto, no como boton. Solo landings que existan en República Dominicana: contabilidad,
+facturacion-electronica, erp, pos, ia. NO existen /rdominicana/nomina/ ni punto-de-venta/. Si el QA
+marca «enlaces a producto en los dos primeros apartados: 0 de 2», la pieza queda en BORRADOR:
+corregilo y volve a correr la compuerta, no la publiques como esta.
+
+Devuelve maximo 15 lineas: tarea, cola de origen, keyword, semaforo QA, afirmaciones verificadas, post_id, si quedo PUBLICADO o en BORRADOR (y por que si quedo en borrador), y el enlace al editor.
+
+(AVISO AL CANAL: SOLO SI LA TAREA ERA UNA NOVEDAD) Dana pidio el 20-10-2026 saber si el articulo de una novedad se hizo o no. El radar avisa cuando la detecta y dispara la produccion, pero no puede saber el resultado: el articulo tarda ~40 minutos. Este job es el que si lo sabe.
+
+  · Si la tarea era de la Cola 1 · Normativa (una novedad normativa): manda UN mensaje corto, si o si, tanto si quedo publicada como si quedo en borrador:
+        bin/py scripts/avisar.py --prefijo 'SAD MEX · novedad' "<mensaje>"
+    Con: el numero o nombre de la norma, si quedo PUBLICADA (con el enlace) o EN BORRADOR, el semaforo, y si quedo en borrador, por que — en una linea. Maximo 6 lineas.
+
+  · Si la tarea era de Cola 0, Cola 2 o Cola 3 (paretos, refrescos, huecos de keyword): NO mandes nada. Es trabajo de rutina y Dana ya pidio no recibir un aviso por cada pieza.

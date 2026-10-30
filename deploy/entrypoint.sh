@@ -1,0 +1,92 @@
+#!/bin/sh
+# Arranque de SAD MEX en contenedor.
+#
+# Hace tres cosas antes de cederle el control a s6:
+#   1. Reconstruye /opt/sad-mex/.env desde las variables de entorno (los secretos viven en Coolify,
+#      no en la imagen ni en el repo).
+#   2. Siembra el estado de trabajo que el pipeline espera encontrar (data/ y data/inbox/).
+#   3. Instala las skills y registra los jobs de cron, una sola vez: `hermes cron create` escribe en
+#      /opt/data, que es volumen, así que sobreviven a los redeploys.
+#
+# Todo es idempotente: si el contenedor se reinicia, no duplica nada.
+
+set -eu
+
+SAD_MEX_HOME="${SAD_MEX_HOME:-/opt/sad-mex}"
+export SAD_MEX_HOME
+
+log() { printf '[sad-mex] %s\n' "$*"; }
+
+# --- 1. .env desde el entorno --------------------------------------------------------------
+# Se escribe completo cada arranque: así, si una variable cambia en Coolify, el contenedor la toma
+# sin reconstruir la imagen. Se listan solo las claves que el pipeline lee.
+ENV_FILE="$SAD_MEX_HOME/.env"
+: > "$ENV_FILE.chunks"
+for k in WP_USER WP_APP_PASSWORD WP_SITE_URL WP_AUTH_HEADER \
+         GCHAT_WEBHOOK_SADDOM \
+         LITELLM_API_KEY LITELLM_BASE_URL \
+         SAD_MEX_AUTOPUBLICAR_HASTA \
+         GA4_CREDENTIALS_PATH GSC_SITE GSC_PREFIX; do
+    eval "v=\${$k:-}"
+    [ -n "$v" ] && printf '%s=%s\n' "$k" "$v" >> "$ENV_FILE.chunks"
+done
+mv "$ENV_FILE.chunks" "$ENV_FILE"
+chmod 600 "$ENV_FILE"
+log "variables escritas en .env: $(grep -c '=' "$ENV_FILE" || true)"
+
+# Aviso explícito de lo que falta: un pipeline sin webhook no avisa, y eso no se nota hasta que
+# nadie se entera de nada.
+for k in WP_USER WP_APP_PASSWORD GCHAT_WEBHOOK_SADDOM LITELLM_API_KEY; do
+    eval "v=\${$k:-}"
+    [ -z "$v" ] && log "AVISO: $k sin valor — esa función no va a operar"
+done
+
+# Hermes vive en /opt/data: ahí van su .env y su config de modelo. Solo se escribe lo que falta,
+# para no pisar una configuración hecha desde el panel.
+mkdir -p /opt/data
+if [ -n "${LITELLM_API_KEY:-}" ]; then
+    grep -q '^LITELLM_API_KEY=' /opt/data/.env 2>/dev/null || \
+        printf 'LITELLM_API_KEY=%s\n' "$LITELLM_API_KEY" >> /opt/data/.env
+fi
+if [ ! -f /opt/data/config.yaml ]; then
+    cat > /opt/data/config.yaml <<YAML
+model:
+  default: "${SAD_MEX_MODEL:-deepseek/deepseek-v4-flash}"
+  provider: "custom"
+  base_url: "${LITELLM_BASE_URL:-https://alegra-litellm.alegra.com/v1}"
+YAML
+    log "config de modelo creada (primer arranque)"
+fi
+
+# --- 2. Estado de trabajo ------------------------------------------------------------------
+mkdir -p "$SAD_MEX_HOME/data/inbox" "$SAD_MEX_HOME/data/drafts" "$SAD_MEX_HOME/data/auditoria" \
+         "$SAD_MEX_HOME/data/investigacion" "$SAD_MEX_HOME/data/radar" "$SAD_MEX_HOME/logs"
+[ -f "$SAD_MEX_HOME/data/estado.json" ] || echo '{"publicaciones": []}' > "$SAD_MEX_HOME/data/estado.json"
+log "estado de trabajo en $SAD_MEX_HOME/data"
+
+# --- 3. Skills y jobs ----------------------------------------------------------------------
+# Las skills del repo viven en /opt/data/skills (volumen), que es donde Hermes las busca.
+for s in sad-mex-blog sad-mex-auditor; do
+    if [ -d "$SAD_MEX_HOME/skills/$s" ]; then
+        mkdir -p "/opt/data/skills/alegra"
+        cp -r "$SAD_MEX_HOME/skills/$s" "/opt/data/skills/alegra/" 2>/dev/null || \
+            log "no se pudo copiar la skill $s"
+    fi
+done
+
+if command -v hermes >/dev/null 2>&1; then
+    # bash, no sh: el instalador usa BASH_SOURCE para ubicar el proyecto. Con `sh` (dash) la ruta
+    # se resolvía como `/` y los jobs se creaban sin Workdir y sin los scripts --no-agent.
+    if bash "$SAD_MEX_HOME/deploy/instalar_jobs.sh" >/tmp/jobs.log 2>&1; then
+        log "jobs verificados: $(grep -c '^  +' /tmp/jobs.log || true) nuevo(s), $(grep -c '^  =' /tmp/jobs.log || true) ya existían"
+    else
+        log "AVISO: el instalador de jobs falló — revisar /tmp/jobs.log"
+        tail -5 /tmp/jobs.log 2>/dev/null || true
+    fi
+else
+    log "AVISO: no encuentro el CLI de Hermes; los jobs no se registran"
+fi
+
+# --- 4. s6 ---------------------------------------------------------------------------------
+log "arrancando el árbol de supervisión"
+exec /init /opt/hermes/docker/main-wrapper.sh "$@"

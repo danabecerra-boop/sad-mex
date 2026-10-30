@@ -1,0 +1,34 @@
+ESTACION 1 (Radar) del pipeline SAD MEX. Lee prompts/radar.md y data/fuentes.yaml. Recorre cada fuente (RSS si existe; si no, la pagina). Filtra novedades de las ultimas 24-72 horas, aplica los descartes de prompts/radar.md y escribe data/radar_latest.json con {fuente,titulo,url,fecha,contenido_corto,peso,es_normativa}, anexando a data/radar/historial.jsonl. Si una fuente falla, registralo en el JSON y sigue con las demas: una fuente caida no puede tumbar la corrida. NO escribas nada en WordPress. NO mandes mensajes al canal desde aca: de eso se encarga el cierre, y solo cuando hay novedad.
+
+(ESCALADO INMEDIATO) Este job corre cada hora justamente para no esperar a la corrida de la manana. Cuando encuentres una novedad que sea NUEVA (que no este ya en data/plan_editorial.json ni ya producida) y ademas CAMBIE UNA OBLIGACION (es_normativa true: una norma que entra a regir, cambia o vence), NO la dejes esperando: dispara la produccion en el acto con estas dos ordenes, en este orden:
+
+    bin/py scripts/decidir.py          # rearma el plan e incluye la novedad
+    hermes cron run cd558527d78a       # dispara al productor ya, sin esperar las 06:30 o 14:30
+
+Reglas del escalado, para que no dispare de mas:
+  · Como maximo UNA vez por corrida. Si hay tres novedades nuevas, se dispara una vez: el productor ya va a tomar la de mas peso.
+  · Solo si la novedad es realmente nueva. Si ya estaba en el plan o ya tiene su pieza, no se dispara nada: el radar corre cada hora y volveria a disparar por lo mismo todo el dia.
+  · Si ya hay un productor corriendo, no dispares otro. Se comprueba con: hermes cron runs | head -3  (si la ultima corrida del productor dice "running", se espera).
+  · Un decreto que ya rige, una resolucion publicada o un plazo que vence SI escalan. Una nota de opinion o un comunicado sin efecto no.
+
+OJO CON EL PESO: peso alto NO alcanza. Medido el 15-10-2026, el radar trajo dos items de peso 7 y 5
+que NO eran normativa (un articulo de siemprealdia.co y una nota de diarioextra.com) y con la regla
+vieja —«peso >= 7»— habria disparado un articulo sobre un articulo. Solo escala lo que cambia una
+obligacion: una resolucion o decreto publicado, una fecha que empieza a regir, un plazo que vence,
+una tarifa o un formulario que cambia. Una nota periodistica, un articulo de otro blog o un
+comunicado sin efecto NO escalan, por mas alto que sea su peso.
+
+(CIERRE: SOLO SE AVISA SI HAY NOVEDAD) Dana pidio el 15-10-2026 que NO le llegue un reporte por corrida: el radar corre cada hora, y un mensaje cada hora diciendo «sin novedad» es ruido puro. Entonces:
+
+  · SI NO HAY NINGUNA NOVEDAD NORMATIVA NUEVA: NO mandes ningun mensaje. Nada. Ni un «sin novedad», ni un resumen de fuentes, ni un «escalado: no se disparo». Se escribe el JSON y se termina. Tu respuesta final se guarda en disco y nadie la lee, asi que tampoco hace falta que digas algo ahi. De los problemas se encarga el vigia (fuentes caidas, corridas fallidas), no este job.
+
+  · SI HAY UNA O MAS NOVEDADES NORMATIVAS NUEVAS: manda UN solo mensaje con estas tres cosas:
+        1. QUE SE DETECTO: titulo, fuente y que obligacion cambia (una linea por novedad).
+        2. SI SE HIZO EL ARTICULO O NO, y por que. Si escalaste, decilo y decí que se disparo la produccion y que tarea tomo. Si NO se hizo, decí el motivo concreto (por ejemplo: «ya estaba cubierto por el articulo X», «es un proyecto en consulta, no rige todavia», «el plazo no vence y hay piezas mas urgentes»).
+        3. QUE SIGUE: la fecha en que entra a regir o vence, si la tiene.
+
+    Se manda asi:
+        bin/py scripts/avisar.py --prefijo 'SAD MEX · sad-mex-radar' "<tu mensaje>"
+
+    Maximo 12 lineas, y que se lea claramente si se hizo el articulo o no.
+

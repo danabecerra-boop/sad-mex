@@ -1,0 +1,53 @@
+# Secretos: nunca viajan en el repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*-credentials.json
+*service-account*.json
+
+# Estado y cachés
+__pycache__/
+*.pyc
+data/.gsc_token.json
+logs/
+*.log
+
+# Salidas de cada corrida
+data/drafts/
+data/auditoria/*.json
+data/estado.json
+data/plan_editorial.json
+data/plan_del_dia.json
+data/tareas_entrantes.json
+data/imagenes/
+data/reclamos/
+data/investigacion/tmp/
+tmp/
+
+# Skills de Alegra que no son de este pipeline
+skills/alegra-base/
+skills/alegra-core-features-intelligence/
+skills/alegra-insights-usuarios/
+skills/regulatory-analysis/
+
+# Datos por corrida
+data/drafts/
+data/auditoria/*.json
+data/imagenes/
+data/estado.json
+data/plan_editorial.json
+data/plan_del_dia.json
+data/tareas_entrantes.json
+data/.gsc_token.json
+logs/
+tmp/
+
+# Skills de Alegra ajenas a este pipeline
+skills/alegra-base/
+skills/alegra-core-features-intelligence/
+skills/alegra-insights-usuarios/
+skills/regulatory-analysis/
+data/avisos_enviados.jsonl
+data/imagenes_usadas.json
+data/escenas_imagen.json

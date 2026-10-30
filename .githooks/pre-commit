@@ -1,0 +1,3 @@
+#!/bin/sh
+# Candado: no se commitea nada si hay credenciales. Ver scripts/revisar_secretos.py
+exec "$(dirname "$0")/../bin/py" scripts/revisar_secretos.py

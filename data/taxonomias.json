@@ -1,0 +1,657 @@
+{
+  "sitio": "https://siemprealdia.co/mexico",
+  "categorias": [
+    {
+      "id": 17,
+      "count": 0,
+      "name": "Administración",
+      "slug": "administracion",
+      "parent": 0
+    },
+    {
+      "id": 19,
+      "count": 75,
+      "name": "Contabilidad",
+      "slug": "contabilidad",
+      "parent": 0
+    },
+    {
+      "id": 32,
+      "count": 0,
+      "name": "Derecho comercial",
+      "slug": "derecho-comercial",
+      "parent": 0
+    },
+    {
+      "id": 31,
+      "count": 33,
+      "name": "Derecho laboral",
+      "slug": "derecho-laboral",
+      "parent": 0
+    },
+    {
+      "id": 33,
+      "count": 33,
+      "name": "Estudiantes",
+      "slug": "estudiantes",
+      "parent": 0
+    },
+    {
+      "id": 20,
+      "count": 7,
+      "name": "Finanzas",
+      "slug": "finanzas",
+      "parent": 0
+    },
+    {
+      "id": 1,
+      "count": 451,
+      "name": "Fiscal",
+      "slug": "fiscal",
+      "parent": 0
+    }
+  ],
+  "tags": [
+    {
+      "id": 570,
+      "count": 89,
+      "name": "SAT",
+      "slug": "sat"
+    },
+    {
+      "id": 567,
+      "count": 64,
+      "name": "ISR",
+      "slug": "isr"
+    },
+    {
+      "id": 592,
+      "count": 33,
+      "name": "CFDI",
+      "slug": "cfdi"
+    },
+    {
+      "id": 141,
+      "count": 28,
+      "name": "IVA",
+      "slug": "iva"
+    },
+    {
+      "id": 573,
+      "count": 24,
+      "name": "CFF",
+      "slug": "cff"
+    },
+    {
+      "id": 679,
+      "count": 24,
+      "name": "RESICO",
+      "slug": "resico"
+    },
+    {
+      "id": 1153,
+      "count": 22,
+      "name": "CFDI 4.0",
+      "slug": "cfdi-4-0"
+    },
+    {
+      "id": 341,
+      "count": 21,
+      "name": "contabilidad",
+      "slug": "contabilidad"
+    },
+    {
+      "id": 657,
+      "count": 20,
+      "name": "Obligaciones fiscales",
+      "slug": "obligaciones-fiscales"
+    },
+    {
+      "id": 990,
+      "count": 19,
+      "name": "Contadores México",
+      "slug": "contadores-mexico"
+    },
+    {
+      "id": 635,
+      "count": 18,
+      "name": "RFC",
+      "slug": "rfc"
+    },
+    {
+      "id": 749,
+      "count": 17,
+      "name": "Contabilidad electrónica",
+      "slug": "contabilidad-electronica"
+    },
+    {
+      "id": 568,
+      "count": 15,
+      "name": "personas físicas",
+      "slug": "personas-fisicas"
+    },
+    {
+      "id": 569,
+      "count": 14,
+      "name": "declaración anual",
+      "slug": "declaracion-anual"
+    },
+    {
+      "id": 2140,
+      "count": 14,
+      "name": "RMF 2026",
+      "slug": "rmf-2026"
+    },
+    {
+      "id": 731,
+      "count": 13,
+      "name": "buzón tributario",
+      "slug": "buzon-tributario"
+    },
+    {
+      "id": 920,
+      "count": 13,
+      "name": "e.firma",
+      "slug": "e-firma"
+    },
+    {
+      "id": 725,
+      "count": 12,
+      "name": "personas morales",
+      "slug": "personas-morales"
+    },
+    {
+      "id": 1544,
+      "count": 12,
+      "name": "Alegra Contabilidad",
+      "slug": "alegra-contabilidad"
+    },
+    {
+      "id": 606,
+      "count": 11,
+      "name": "Software contable",
+      "slug": "software-contable"
+    },
+    {
+      "id": 710,
+      "count": 11,
+      "name": "DIOT",
+      "slug": "diot"
+    },
+    {
+      "id": 2226,
+      "count": 11,
+      "name": "despacho contable",
+      "slug": "despacho-contable"
+    },
+    {
+      "id": 123,
+      "count": 10,
+      "name": "facturación electrónica",
+      "slug": "facturacion-electronica"
+    },
+    {
+      "id": 1784,
+      "count": 10,
+      "name": "LISR",
+      "slug": "lisr"
+    },
+    {
+      "id": 590,
+      "count": 9,
+      "name": "Contadores",
+      "slug": "contadores"
+    },
+    {
+      "id": 1507,
+      "count": 9,
+      "name": "Alegra Contador multi RFC",
+      "slug": "alegra-contador-multi-rfc"
+    },
+    {
+      "id": 2512,
+      "count": 9,
+      "name": "MCP",
+      "slug": "mcp"
+    },
+    {
+      "id": 288,
+      "count": 8,
+      "name": "saldo a favor",
+      "slug": "saldo-a-favor"
+    },
+    {
+      "id": 605,
+      "count": 8,
+      "name": "Nube",
+      "slug": "nube"
+    },
+    {
+      "id": 970,
+      "count": 8,
+      "name": "Cumplimiento fiscal",
+      "slug": "cumplimiento-fiscal"
+    },
+    {
+      "id": 317,
+      "count": 7,
+      "name": "nómina",
+      "slug": "nomina"
+    },
+    {
+      "id": 709,
+      "count": 7,
+      "name": "Régimen Simplificado de Confianza",
+      "slug": "regimen-simplificado-de-confianza"
+    },
+    {
+      "id": 724,
+      "count": 7,
+      "name": "LFT",
+      "slug": "lft"
+    },
+    {
+      "id": 736,
+      "count": 7,
+      "name": "Constancia de situación fiscal",
+      "slug": "constancia-de-situacion-fiscal"
+    },
+    {
+      "id": 1048,
+      "count": 7,
+      "name": "IVA acreditable",
+      "slug": "iva-acreditable"
+    },
+    {
+      "id": 1417,
+      "count": 7,
+      "name": "automatización contable",
+      "slug": "automatizacion-contable"
+    },
+    {
+      "id": 224,
+      "count": 6,
+      "name": "conciliación bancaria",
+      "slug": "conciliacion-bancaria"
+    },
+    {
+      "id": 585,
+      "count": 6,
+      "name": "Trabajadores",
+      "slug": "trabajadores"
+    },
+    {
+      "id": 624,
+      "count": 6,
+      "name": "EFOS",
+      "slug": "efos"
+    },
+    {
+      "id": 637,
+      "count": 6,
+      "name": "CSD",
+      "slug": "csd"
+    },
+    {
+      "id": 650,
+      "count": 6,
+      "name": "NIF",
+      "slug": "nif"
+    },
+    {
+      "id": 997,
+      "count": 6,
+      "name": "IEPS",
+      "slug": "ieps"
+    },
+    {
+      "id": 2201,
+      "count": 6,
+      "name": "SAT 2026",
+      "slug": "sat-2026"
+    },
+    {
+      "id": 116,
+      "count": 5,
+      "name": "impuestos",
+      "slug": "impuestos"
+    },
+    {
+      "id": 161,
+      "count": 5,
+      "name": "cierre fiscal",
+      "slug": "cierre-fiscal"
+    },
+    {
+      "id": 572,
+      "count": 5,
+      "name": "Beneficiario controlador",
+      "slug": "beneficiario-controlador"
+    },
+    {
+      "id": 654,
+      "count": 5,
+      "name": "Reforma fiscal",
+      "slug": "reforma-fiscal"
+    },
+    {
+      "id": 754,
+      "count": 5,
+      "name": "Pagos provisionales",
+      "slug": "pagos-provisionales"
+    },
+    {
+      "id": 841,
+      "count": 5,
+      "name": "Contabilidad fiscal",
+      "slug": "contabilidad-fiscal"
+    },
+    {
+      "id": 973,
+      "count": 5,
+      "name": "SAT México",
+      "slug": "sat-mexico"
+    },
+    {
+      "id": 1003,
+      "count": 5,
+      "name": "IMSS",
+      "slug": "imss"
+    },
+    {
+      "id": 1085,
+      "count": 5,
+      "name": "DIOT 2025",
+      "slug": "diot-2025"
+    },
+    {
+      "id": 1155,
+      "count": 5,
+      "name": "errores CFDI",
+      "slug": "errores-cfdi"
+    },
+    {
+      "id": 1253,
+      "count": 5,
+      "name": "Donatarias autorizadas",
+      "slug": "donatarias-autorizadas"
+    },
+    {
+      "id": 1473,
+      "count": 5,
+      "name": "plataformas digitales",
+      "slug": "plataformas-digitales"
+    },
+    {
+      "id": 1529,
+      "count": 5,
+      "name": "Presunción de ingresos",
+      "slug": "presuncion-de-ingresos"
+    },
+    {
+      "id": 1855,
+      "count": 5,
+      "name": "PTU 2026",
+      "slug": "ptu-2026"
+    },
+    {
+      "id": 2162,
+      "count": 5,
+      "name": "complemento de pago",
+      "slug": "complemento-de-pago"
+    },
+    {
+      "id": 88,
+      "count": 4,
+      "name": "cierre contable",
+      "slug": "cierre-contable"
+    },
+    {
+      "id": 589,
+      "count": 4,
+      "name": "Dictamen fiscal",
+      "slug": "dictamen-fiscal"
+    },
+    {
+      "id": 665,
+      "count": 4,
+      "name": "Devolución",
+      "slug": "devolucion"
+    },
+    {
+      "id": 702,
+      "count": 4,
+      "name": "Planeación fiscal",
+      "slug": "planeacion-fiscal"
+    },
+    {
+      "id": 704,
+      "count": 4,
+      "name": "Contabilidad en la nube",
+      "slug": "contabilidad-en-la-nube"
+    },
+    {
+      "id": 801,
+      "count": 4,
+      "name": "Cufin",
+      "slug": "cufin"
+    },
+    {
+      "id": 804,
+      "count": 4,
+      "name": "Cuca",
+      "slug": "cuca"
+    },
+    {
+      "id": 893,
+      "count": 4,
+      "name": "Alegra",
+      "slug": "alegra"
+    },
+    {
+      "id": 972,
+      "count": 4,
+      "name": "Sanciones fiscales",
+      "slug": "sanciones-fiscales"
+    },
+    {
+      "id": 977,
+      "count": 4,
+      "name": "SAT 2025",
+      "slug": "sat-2025"
+    },
+    {
+      "id": 1010,
+      "count": 4,
+      "name": "Ley Federal del Trabajo",
+      "slug": "ley-federal-del-trabajo"
+    },
+    {
+      "id": 1072,
+      "count": 4,
+      "name": "Régimen General",
+      "slug": "regimen-general"
+    },
+    {
+      "id": 1142,
+      "count": 4,
+      "name": "factura electrónica",
+      "slug": "factura-electronica"
+    },
+    {
+      "id": 1251,
+      "count": 4,
+      "name": "CFDI de donativo",
+      "slug": "cfdi-de-donativo"
+    },
+    {
+      "id": 1252,
+      "count": 4,
+      "name": "Donativos deducibles",
+      "slug": "donativos-deducibles"
+    },
+    {
+      "id": 1254,
+      "count": 4,
+      "name": "Complemento de donatarias",
+      "slug": "complemento-de-donatarias"
+    },
+    {
+      "id": 1255,
+      "count": 4,
+      "name": "Deducibilidad de donativos",
+      "slug": "deducibilidad-de-donativos"
+    },
+    {
+      "id": 1256,
+      "count": 4,
+      "name": "Comprobante fiscal de donativo",
+      "slug": "comprobante-fiscal-de-donativo"
+    },
+    {
+      "id": 1279,
+      "count": 4,
+      "name": "contabilidad fiscal México",
+      "slug": "contabilidad-fiscal-mexico"
+    },
+    {
+      "id": 1433,
+      "count": 4,
+      "name": "Honorarios",
+      "slug": "honorarios"
+    },
+    {
+      "id": 1474,
+      "count": 4,
+      "name": "régimen fiscal",
+      "slug": "regimen-fiscal"
+    },
+    {
+      "id": 1556,
+      "count": 4,
+      "name": "inteligencia artificial contable",
+      "slug": "inteligencia-artificial-contable"
+    },
+    {
+      "id": 1597,
+      "count": 4,
+      "name": "Multi-RFC",
+      "slug": "multi-rfc"
+    },
+    {
+      "id": 1740,
+      "count": 4,
+      "name": "cierre fiscal 2025",
+      "slug": "cierre-fiscal-2025"
+    },
+    {
+      "id": 2282,
+      "count": 4,
+      "name": "DIOT 2026",
+      "slug": "diot-2026"
+    },
+    {
+      "id": 2296,
+      "count": 4,
+      "name": "Anexo 20 SAT",
+      "slug": "anexo-20-sat"
+    },
+    {
+      "id": 2515,
+      "count": 4,
+      "name": "software contable con IA",
+      "slug": "software-contable-con-ia"
+    },
+    {
+      "id": 2520,
+      "count": 4,
+      "name": "IA para contadores",
+      "slug": "ia-para-contadores"
+    },
+    {
+      "id": 2277,
+      "count": 3,
+      "name": "calendario fiscal 2026",
+      "slug": "calendario-fiscal-2026"
+    },
+    {
+      "id": 2295,
+      "count": 3,
+      "name": "ficha 320 CFF",
+      "slug": "ficha-320-cff"
+    },
+    {
+      "id": 2349,
+      "count": 3,
+      "name": "fiscalización SAT 2026",
+      "slug": "fiscalizacion-sat-2026"
+    },
+    {
+      "id": 2383,
+      "count": 3,
+      "name": "Formato 34 SAT",
+      "slug": "formato-34-sat"
+    },
+    {
+      "id": 2391,
+      "count": 3,
+      "name": "vigilancia profunda SAT",
+      "slug": "vigilancia-profunda-sat"
+    },
+    {
+      "id": 2393,
+      "count": 3,
+      "name": "cancelar factura SAT",
+      "slug": "cancelar-factura-sat"
+    },
+    {
+      "id": 2465,
+      "count": 3,
+      "name": "cancelación CFDI SAT",
+      "slug": "cancelacion-cfdi-sat"
+    },
+    {
+      "id": 2514,
+      "count": 3,
+      "name": "inteligencia artificial para contadores",
+      "slug": "inteligencia-artificial-para-contadores"
+    },
+    {
+      "id": 2516,
+      "count": 3,
+      "name": "Model Context Protocol",
+      "slug": "model-context-protocol"
+    },
+    {
+      "id": 2806,
+      "count": 3,
+      "name": "artículo 69-B",
+      "slug": "articulo-69-b"
+    },
+    {
+      "id": 2865,
+      "count": 3,
+      "name": "depósitos bancarios SAT",
+      "slug": "depositos-bancarios-sat"
+    },
+    {
+      "id": 2877,
+      "count": 3,
+      "name": "partes relacionadas",
+      "slug": "partes-relacionadas"
+    },
+    {
+      "id": 2957,
+      "count": 3,
+      "name": "depósitos no identificados SAT",
+      "slug": "depositos-no-identificados-sat"
+    },
+    {
+      "id": 2976,
+      "count": 3,
+      "name": "artículo 91 LISR",
+      "slug": "articulo-91-lisr"
+    }
+  ],
+  "medido": "2026-10-29T13:44:42"
+}

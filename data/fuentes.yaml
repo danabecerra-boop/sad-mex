@@ -1,0 +1,45 @@
+# Fuentes oficiales de SAD México, con su condición medida el 2026-10-29.
+# El agente de monitoreo multi-país usa este archivo para vigilar novedades de México.
+pais: MX
+autoridades:
+  - nombre: DOF
+    url: https://www.dof.gob.mx/
+    uso: publicación y vigencia
+    estado: 200
+  - nombre: SAT
+    url: https://www.sat.gob.mx/
+    uso: trámites, CFDI, RMF, criterios
+    estado: 200
+  - nombre: Cámara de Diputados (LeyesBiblio)
+    url: https://www.diputados.gob.mx/LeyesBiblio/
+    uso: texto vigente de las leyes
+    estado: 200
+  - nombre: SHCP
+    url: https://www.gob.mx/shcp
+    uso: Paquete Económico y criterios
+    estado: 200
+  - nombre: PRODECON
+    url: https://www.prodecon.gob.mx/
+    uso: criterios (no es norma obligatoria)
+    estado: 200
+  - nombre: IMSS
+    url: https://www.imss.gob.mx/
+    uso: cuotas, SBC, obligaciones patronales
+    estado: 200
+  - nombre: INFONAVIT
+    url: https://portalmx.infonavit.org.mx/
+    uso: aportaciones y parámetros
+    estado: 200
+  - nombre: INEGI
+    url: https://www.inegi.org.mx/
+    uso: UMA, INPC
+    estado: 200
+  - nombre: CONASAMI
+    url: https://www.gob.mx/conasami
+    uso: salarios mínimos
+    estado: 200
+# Lo que NO se usa como fuente de cifras: blogs, despachos, redes, medios.
+no_fuentes:
+  - blogs de despachos
+  - redes sociales
+  - medios sin acto citado

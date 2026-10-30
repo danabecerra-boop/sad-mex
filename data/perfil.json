@@ -1,0 +1,15 @@
+{
+  "sitio": "https://siemprealdia.co/mexico",
+  "pais": "México",
+  "autoridades": ["SAT", "IMSS", "INFONAVIT", "SHCP", "DOF", "INEGI", "PRODECON", "CONASAMI"],
+  "categorias": {"fiscal": 1, "contabilidad": 19, "derecho-laboral": 31, "estudiantes": 33, "finanzas": 20},
+  "rutas": ["/mexico/fiscal/", "/mexico/contabilidad/", "/mexico/derecho-laboral/", "/mexico/herramientas/"],
+  "voz": "español de México, tuteo",
+  "medido": {"total_posts": 598, "palabras_mediana": 3479, "palabras_p25": 2929, "palabras_p75": 4068, "h2_mediana": 19, "con_tabla_pct": 97, "con_fuentes_pct": 72},
+  "wordpress": {"multisitio": true, "sitio_id": 4, "formatos": ["tip-entrada", "wp:table", "wp:list", "wp:image"]},
+  "ga4_property": 416558949,
+  "gsc_propiedad": "sc-domain:siemprealdia.co",
+  "gsc_prefijo": "/mexico/",
+  "utm": {"source": "siempre_al_dia", "medium": "referral", "campaign": "mex-<tema>-<slug>"},
+  "medido_en": "2026-10-29"
+}
