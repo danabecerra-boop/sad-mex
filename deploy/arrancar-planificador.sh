@@ -11,7 +11,16 @@ cd "${SAD_MEX_HOME:-/opt/sad-mex}" 2>/dev/null || { echo "FALLA: no existe ${SAD
 
 # El gateway hereda el entorno del proceso que lo lanza: si la llave del proveedor no está
 # exportada, el modelo de los jobs responde 401 «Virtual Key expected... no-key-configured».
-if [ -f .env ]; then set -a; . ./.env; set +a; fi
+# No se hace `. ./.env`: la contraseña de aplicación de WordPress lleva espacios y el shell
+# intenta ejecutar la segunda palabra («pSHH: not found»). Se lee clave=valor línea por línea.
+if [ -f .env ]; then
+    while IFS= read -r linea; do
+        case "$linea" in ''|'#'*) continue;; esac
+        clave=${linea%%=*}; valor=${linea#*=}
+        case "$clave" in *[!A-Za-z0-9_]*) continue;; esac
+        export "$clave=$valor"
+    done < .env
+fi
 
 # Solo el latido CON número vale: el mensaje de error también dice «ticker heartbeat».
 vivo() { hermes cron status 2>/dev/null | grep -qiE "ticker heartbeat: *[0-9]"; }
