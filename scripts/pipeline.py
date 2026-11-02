@@ -201,6 +201,34 @@ def estaciones_4_y_5(nombre, publicar=True, espera=45, hasta_qa=False):
     # rama de artículo nuevo y creaba un `<slug>-revision`: dos URLs vivas compitiendo por la
     # misma keyword (pasó con el ISR el 22-10-2026). Un `actualizar` sin destino es un error
     # del borrador, no una licencia para inventar una URL.
+    # --- Compuerta de enfriamiento editorial ------------------------------------------------
+    # Un artículo que el equipo actualizó hace pocas semanas no se reescribe: se perdería su
+    # revisión y cambiaría la fecha sin necesidad. Solo una novedad normativa lo justifica, y eso
+    # el productor lo declara con `novedad_normativa: true`.
+    if draft.get("wp_post_id") and not draft.get("novedad_normativa"):
+        try:
+            sys.path.insert(0, os.path.join(HOME, "scripts"))
+            import wp_publish, decidir
+            _e = wp_publish.load_env(os.path.join(HOME, ".env"))
+            _wp = wp_publish.WordPress(_e.get("WP_SITE_URL", ""), _e.get("WP_USER", ""),
+                                       wp_publish.normalize_password(_e.get("WP_USER", ""),
+                                                                     _e.get("WP_APP_PASSWORD", "")))
+            _st, _post = _wp.get_post(int(draft["wp_post_id"]))
+            _mod = (_post or {}).get("modified") if isinstance(_post, dict) else None
+            _dias = decidir.dias_desde(_mod) if _mod else None
+            _min = int(os.environ.get("SAD_MEX_ENFRIAMIENTO_DIAS", "21"))
+            if _dias is not None and _dias < _min:
+                log("EST 5", f"✗ NO se publica: el artículo se actualizó hace {_dias} días "
+                             f"(enfriamiento: {_min}). El equipo lo tocó hace poco.")
+                texto = notificar.mensaje(None, draft, informe, leer("data/estado.json"), "error",
+                                          f"El artículo {draft.get('wp_post_id')} se actualizó hace {_dias} días. "
+                                          f"No se reescribe hasta que pasen {_min}, salvo que haya una novedad "
+                                          "normativa declarada. Se detiene sin tocar WordPress.")
+                notificar.enviar(texto, env, dry=False)
+                return 6
+        except Exception as e:
+            log("EST 5", f"⚠ no se pudo comprobar la fecha del artículo ({e}); se sigue.")
+
     _accion_prev = str(draft.get("accion") or "").strip().lower()
     if _accion_prev in ("actualizar", "actualiza", "refresh") and not draft.get("wp_post_id"):
         log("EST 5", "✗ el borrador dice ACTUALIZAR pero no trae wp_post_id — no se publica nada.")

@@ -341,3 +341,17 @@ al menos un recurso de conversión.
 ```
 
 El JSON se entrega como bloque ```json al final. El `html` va escapado dentro del JSON.
+
+## Enfriamiento editorial (regla dura)
+
+Un artículo que el equipo actualizó en las **últimas tres semanas** no se vuelve a escribir. No
+importa que tenga clics recuperables ni que el ángulo se pueda mejorar: reescribirlo borra la
+revisión del equipo, le cambia la fecha y descoloca lo que ya estaba aprobado.
+
+- El planificador no los propone: quedan fuera con la marca `enfriamiento`.
+- Si por cualquier vía llegan a producción, la compuerta de publicación los detiene antes de tocar
+  WordPress (código de salida 6).
+- La **única excepción** es una novedad normativa real —una reforma publicada, un cambio de tasa, un
+  plazo nuevo— y el borrador lo declara con `novedad_normativa: true` y explica cuál es la novedad.
+
+El parámetro es `SAD_MEX_ENFRIAMIENTO_DIAS` (por defecto 21).

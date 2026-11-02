@@ -21,6 +21,24 @@ from itertools import zip_longest
 from datetime import datetime, timezone
 
 HOME = os.environ.get("SAD_MEX_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Enfriamiento editorial: un artículo que el equipo actualizó hace pocas semanas NO se vuelve a
+# tocar, aunque tenga clics recuperables. Volver a escribirlo borra el trabajo del equipo, cambia
+# la fecha y descoloca lo que ya estaba revisado. La única excepción es una novedad normativa.
+ENFRIAMIENTO_DIAS = int(os.environ.get("SAD_MEX_ENFRIAMIENTO_DIAS", "21"))
+
+
+def dias_desde(iso):
+    """Días transcurridos desde una fecha ISO de WordPress. None si no se puede leer."""
+    if not iso:
+        return None
+    try:
+        t = datetime.fromisoformat(str(iso).replace("Z", "+00:00"))
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        return (datetime.now(timezone.utc) - t).days
+    except Exception:
+        return None
 BASE = "https://siemprealdia.co/mexico"
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36")
@@ -570,6 +588,12 @@ def decidir():
                 urgencia = "ALTA" if potencial >= 250 else "MEDIA"
 
         if not razones:
+            continue
+
+        # --- enfriamiento: no se toca lo que el equipo acaba de actualizar ---
+        edad = dias_desde(p.get("modified"))
+        if edad is not None and edad < ENFRIAMIENTO_DIAS:
+            resumen["enfriamiento"] = resumen.get("enfriamiento", 0) + 1
             continue
 
         accion = "REDIRIGIR" if any(e["senal"] == "anio_en_slug" for e in ev) else "ACTUALIZAR"
