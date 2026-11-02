@@ -1,0 +1,11 @@
+{
+  "nota": "Artículos que el equipo actualiza a mano. El planificador no los propone y el pipeline no los escribe. Se edita a mano.",
+  "posts": [
+    {
+      "wp_post_id": 3594,
+      "slug": "retencion-del-isr-en-el-resico",
+      "desde": "2026-11-02",
+      "motivo": "La owner lo actualizó y lo mantiene ella: el agente lo reescribió por error y hubo que restaurar su versión."
+    }
+  ]
+}

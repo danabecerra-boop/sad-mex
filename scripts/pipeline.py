@@ -201,6 +201,19 @@ def estaciones_4_y_5(nombre, publicar=True, espera=45, hasta_qa=False):
     # rama de artículo nuevo y creaba un `<slug>-revision`: dos URLs vivas compitiendo por la
     # misma keyword (pasó con el ISR el 22-10-2026). Un `actualizar` sin destino es un error
     # del borrador, no una licencia para inventar una URL.
+    # --- Artículos que el equipo mantiene a mano -------------------------------------------
+    # Si la owner dice «este lo llevo yo», el pipeline no lo escribe ni con las compuertas en
+    # verde. La lista vive en data/no_tocar.json y manda sobre cualquier plan.
+    try:
+        _nt = json.load(open(os.path.join(HOME, "data", "no_tocar.json"), encoding="utf-8"))
+        _ids = {int(x["wp_post_id"]) for x in _nt.get("posts", []) if x.get("wp_post_id")}
+        _slugs = {str(x["slug"]) for x in _nt.get("posts", []) if x.get("slug")}
+        if draft.get("wp_post_id") in _ids or str(draft.get("slug") or "") in _slugs:
+            log("EST 5", "✗ NO se publica: el artículo está en data/no_tocar.json (lo mantiene el equipo).")
+            return 7
+    except FileNotFoundError:
+        pass
+
     # --- Compuerta de enfriamiento editorial ------------------------------------------------
     # Un artículo que el equipo actualizó hace pocas semanas no se reescribe: se perdería su
     # revisión y cambiaría la fecha sin necesidad. Solo una novedad normativa lo justifica, y eso
