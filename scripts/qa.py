@@ -142,9 +142,13 @@ def revisar(draft):
         sys.path.insert(0, os.path.join(HOME, "scripts"))
         import hechos
         inf = hechos.revisar(draft, verbose=False)
-        sin_respaldo = inf.get("sin_respaldo") or []
-        C(not sin_respaldo, f"{len(sin_respaldo)} cifra(s) sin respaldo: "
-                            f"{[s.get('afirmacion') if isinstance(s, dict) else s for s in sin_respaldo][:5]}")
+        # `sin_respaldo` es un CONTEO (int) y el detalle viene en `detalle_sin_respaldo`:
+        # tratarlo como lista lanzaba «object of type int has no len()» y el paso de cifras se
+        # saltaba en silencio con un aviso, sin bloquear nada.
+        sin_respaldo = inf.get("sin_respaldo") or 0
+        detalle = inf.get("detalle_sin_respaldo") or []
+        C(not sin_respaldo, f"{sin_respaldo} cifra(s) sin respaldo: "
+                            f"{[s.get('afirmacion') if isinstance(s, dict) else s for s in detalle][:5]}")
     except Exception as e:
         importantes.append(f"no se pudo correr el verificador de cifras: {e}")
 

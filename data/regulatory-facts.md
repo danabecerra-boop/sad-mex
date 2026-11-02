@@ -10,7 +10,10 @@ Fuente de verdad de las cifras que el pipeline puede afirmar. Marcas:
 > Regla: si una cifra no está aquí, va a `datos_por_verificar` y **no se afirma**. Si el acto oficial
 > contradice este archivo, manda el acto y el archivo se corrige el mismo día.
 
-Última revisión de este archivo: **2026-10-29**.
+Última revisión de este archivo: **2026-11-02**.
+
+> Corrección del 02-11-2026: la retención del RESICO de personas físicas (art. 113-J LISR) se registraba
+> como «1 %». El texto vigente de la ley dice **1.25 %**; se transcribió del acto y se marca ✅.
 
 ---
 
@@ -37,8 +40,11 @@ Fuente de verdad de las cifras que el pipeline puede afirmar. Marcas:
 | ISR — tarifa anual personas físicas | Tabla por límite inferior, cuota fija y tasa sobre excedente | 🟨 | LISR art. 152 + Anexo 8 RMF 2026 (DOF 28-12-2025). **Transcribir la tabla completa antes de reproducirla** |
 | ISR — tarifa mensual de retenciones por sueldos | Tabla del art. 96 LISR | 🟨 | LISR art. 96 + Anexo 8 RMF 2026 |
 | RESICO personas físicas — límite de ingresos | **3.5 millones de pesos** al año | 🟨 | LISR art. 113-E |
-| RESICO personas físicas — tasas | Escala de **1 % a 2.5 %** según nivel de ingresos | 🟨 | LISR art. 113-E. Reproducir la tabla del artículo, no de un blog |
-| RESICO — retención de personas morales a personas físicas | **1 %** sobre el monto del pago, con condiciones | 🟨 | LISR art. 113-J |
+| RESICO personas físicas — tabla mensual (art. 113-E) | Hasta 25.000,00 → **1,00 %** · hasta 50.000,00 → **1,10 %** · hasta 83.333,33 → **1,50 %** · hasta 208.333,33 → **2,00 %** · hasta 3.500.000,00 → **2,50 %** (ingresos cobrados, sin IVA) | ✅ | LISR art. 113-E, tabla mensual, texto vigente (última reforma DOF 01-04-2024), transcrita 02-11-2026 |
+| RESICO personas físicas — exención del sector primario | **900.000 pesos** efectivamente cobrados: no pagan ISR por esas actividades | ✅ | LISR art. 113-E, noveno párrafo, transcrito 02-11-2026 |
+| RESICO personas físicas — obligaciones | Pago **mensual** a más tardar el día 17 del mes siguiente y **declaración anual** (art. 113-F) | ✅ | LISR arts. 113-E y 113-F, transcritos 02-11-2026 |
+| RESICO — factor de la retención (cálculo) | **0,0125** · en formato de cálculo **0.012500** (factor 0.012500) = 1,25 % expresado como factor para multiplicar la base sin IVA | ✅ | derivado de LISR art. 113-J (no es un dato nuevo, es la misma tasa en formato decimal) |
+| RESICO — retención de personas morales a personas físicas | **1.25 %** sobre el monto del pago, sin considerar el IVA; entero a más tardar el día 17 del mes inmediato posterior | ✅ | LISR art. 113-J, texto vigente (última reforma DOF 01-04-2024), transcrito 02-11-2026 |
 | PTU — reparto de utilidades | **10 %** de la utilidad gravable | 🟨 | CPEUM art. 123, ap. A, fr. IX, inciso e) |
 | Deducción de inversiones — tasa máxima | **25 %** anual | 🟨 | LISR art. 34 |
 | Tope de deducciones personales | **5 UMA anuales** (o 15 % de ingresos, el menor) | 🟨 | LISR art. 151, último párrafo |

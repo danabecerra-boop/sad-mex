@@ -136,6 +136,12 @@ def texto_visible(html: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+# Citar una disposición no es afirmar una cifra: «artículo 113-J» o «artículos 29 y 29-A» se
+# comprueban contra el acto al auditar, no contra el archivo de cifras. Sin este filtro, cada
+# referencia legal salía como «cifra sin respaldo» y bloqueaba piezas correctas (02-11-2026).
+SOLO_CITA = re.compile(r"^art[íi]culos?\s+[0-9]", re.I)
+
+
 def extraer(html: str):
     """Devuelve las afirmaciones verificables, agrupadas y sin repetir."""
     t = texto_visible(html)
@@ -143,6 +149,8 @@ def extraer(html: str):
     for tipo, rx in PATRONES:
         for m in rx.finditer(t):
             crudo = re.sub(r"\s+", " ", m.group(0)).strip().strip(".,;:")
+            if SOLO_CITA.match(crudo):
+                continue
             clave = (tipo, normalizar(crudo))
             if clave in hallazgos:
                 hallazgos[clave]["veces"] += 1
