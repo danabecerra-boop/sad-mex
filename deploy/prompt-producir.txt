@@ -152,3 +152,8 @@ plazos, topes, cálculos con cifras vigentes, ejemplos numéricos, qué pasa si 
 corrige. Si son 6.000 u 8.000 palabras, se escriben: el QA ya no tiene máximo y no se pierde por
 extensión. Lo que sí se castiga es el relleno: párrafo que no aporta un dato, un ejemplo, una regla
 o una advertencia se borra. Prohibido cortar un tema a medias para «quedar dentro del rango».
+
+(TEMPORADA Y ACTUALIDAD · PRIORIDAD) La tarea puede traer `temporada: true`, `motivo_temporada` y
+`obsoleta_por_fecha`. Las de temporada se atienden PRIMERO: cierre contable y fiscal, calendario,
+vencimientos del mes en curso y del siguiente. Si trae `obsoleta_por_fecha: true`, NO se produce:
+habla de un mes que ya pasó y se retoma cuando vuelva la temporada.
