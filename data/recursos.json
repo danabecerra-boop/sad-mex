@@ -1,0 +1,61 @@
+{
+  "herramientas": [
+    {
+      "nombre": "Alegra Contabilidad",
+      "url": "https://www.alegra.com/mexico/contabilidad/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=mex-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click",
+      "anchor": "el software contable para tu despacho",
+      "cuando": "registros, conciliaciones y reportes"
+    },
+    {
+      "nombre": "Facturación electrónica CFDI",
+      "url": "https://www.alegra.com/mexico/facturacion-electronica/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=mex-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click",
+      "anchor": "la facturación electrónica CFDI 4.0",
+      "cuando": "CFDI, complementos de pago y cancelaciones"
+    },
+    {
+      "nombre": "Alegra para contadores",
+      "url": "https://www.alegra.com/mexico/contadores/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=mex-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click",
+      "anchor": "Alegra para despachos con varios RFC",
+      "cuando": "gestión de varios clientes"
+    },
+    {
+      "nombre": "Alegra Bot",
+      "url": "https://www.alegra.com/mexico/ia/agente/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=mex_allpmkt-agente-ia-alegra-global_agente&utm_term=bloque-agente&utm_content=abierta-click",
+      "anchor": "el asistente de IA para contadores",
+      "cuando": "siempre, en el bloque de Alegra Bot"
+    }
+  ],
+  "descargables": [
+    {
+      "nombre": "Guía cierre contable y fiscal 2026 México",
+      "tema": [
+        "cierre",
+        "conciliacion"
+      ],
+      "anchor": "la guía de cierre contable y fiscal 2026 (PDF)",
+      "url": "https://siemprealdia.co/mexico/wp-content/uploads/sites/4/2026/11/Siempre-Al-Dia-Guia-cierre-contable-y-fiscal-2026-alegra-mexico.pptx.pdf"
+    },
+    {
+      "nombre": "Guía RESICO 2027",
+      "tema": [
+        "resico",
+        "isr",
+        "personas fisicas"
+      ],
+      "anchor": "la guía de RESICO 2027 (PDF)",
+      "url": "https://siemprealdia.co/mexico/wp-content/uploads/sites/4/2026/11/SiempreAlDia-guia-resico-2027-alegra.pdf"
+    },
+    {
+      "nombre": "Guía fiscal del contador mexicano 2026",
+      "tema": [
+        "fiscal",
+        "impuestos",
+        "sat"
+      ],
+      "anchor": "la guía fiscal del contador mexicano 2026 (PDF)",
+      "url": "https://siemprealdia.co/mexico/wp-content/uploads/sites/4/2025/12/Guia-Fiscal-MEXICO-2026-Siempre-Al-Dia-Alegra-.pdf"
+    }
+  ],
+  "actualizado": "2026-12-01",
+  "nota": "Catalogo de enlaces verificados (HTTP 200) para el bloque de herramientas y descargables. El articulo enlaza al menos UNA herramienta y UN descargable del tema, con anchor descriptivo."
+}

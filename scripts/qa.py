@@ -248,6 +248,31 @@ def revisar(draft):
     C("responsabilidad del contador" in bajo,
       "el bloque no deja claro que la determinación tributaria sigue siendo del contador")
 
+    # --- 10d. anchor text a herramientas y descargables -------------------------------
+    # Instrucción de la owner (01-12-2026): todo artículo enlaza al menos UNA herramienta y UN
+    # descargable, con anchor descriptivo. Un enlace sin texto que diga qué se obtiene no se usa:
+    # «clic aquí» no posiciona ni informa. El catálogo vive en data/recursos.json (URLs verificadas).
+    cat = _catalogo_recursos()
+    anclas = _anclas(html)
+    GENERICOS = ("clic aqui", "clic aquí", "aqui", "aquí", "descargar", "descarga", "link", "ver mas",
+                 "ver más", "mas informacion", "más información", "leer mas", "leer más", "ir")
+    def _buena(txt):
+        t = txt.lower().strip(" .¡!¿?")
+        return len(t.split()) >= 3 and not any(t == g or t.startswith(g + " ") for g in GENERICOS)
+    herramientas = [a for a in anclas if any(
+        a[0].split("?")[0].startswith(x.get("url", "").split("?")[0].rstrip("/")) for x in cat.get("herramientas", []))]
+    descargables = [a for a in anclas if ".pdf" in a[0].lower() and "siemprealdia.co" in a[0]]
+    C(bool(herramientas),
+      "no hay ningún enlace a una herramienta de Alegra con anchor: el estándar pide al menos uno")
+    C(any(_buena(t) for _, t in herramientas),
+      f"el enlace a la herramienta no tiene anchor descriptivo (encontrados: "
+      f"{[t for _, t in herramientas][:3] or 'ninguno'})")
+    C(bool(descargables),
+      "no hay ningún enlace a un descargable (PDF) del portal: el estándar pide al menos uno")
+    C(any(_buena(t) for _, t in descargables),
+      f"el enlace al descargable no tiene anchor descriptivo (encontrados: "
+      f"{[t for _, t in descargables][:3] or 'ninguno'})")
+
     # --- 11. taxonomía ----------------------------------------------------------------
     tax = cargar("taxonomias.json", {}) or {}
     cats = {c["id"] for c in (tax.get("categorias") or [])}
@@ -281,6 +306,26 @@ def revisar(draft):
         "criticos_ok": None, "total_criticos": len(criticos),
     }
 
+
+
+def _anclas(h):
+    """Devuelve [(href, texto_del_ancla)] del HTML, con el texto limpio y en minúsculas."""
+    import re as _re
+    out = []
+    for m in _re.finditer(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h or "", _re.S | _re.I):
+        href, txt = m.group(1), _re.sub(r"<[^>]+>", " ", m.group(2))
+        txt = _re.sub(r"\s+", " ", txt).strip()
+        out.append((href, txt))
+    return out
+
+
+def _catalogo_recursos():
+    import json as _json
+    ruta = os.path.join(HOME, "data", "recursos.json")
+    try:
+        return _json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        return {"herramientas": [], "descargables": []}
 
 def main():
     ap = argparse.ArgumentParser()

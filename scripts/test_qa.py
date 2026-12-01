@@ -14,6 +14,10 @@ import copy, json, os, re, sys
 HOME = os.environ.get("SAD_MEX_HOME") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HOME, "scripts"))
 import qa  # noqa: E402
+# Enlaces del estándar (herramienta + descargable con anchor descriptivo): el fixture los lleva
+# porque el QA los exige como crítico desde el 01-12-2026.
+_ENLACES = ('<p>Para aplicarlo, revisa <a href="https://www.alegra.com/mexico/contabilidad/?utm_source=siempre_al_dia&utm_medium=referral&utm_campaign=mex-herramienta-contable&utm_term=enlace-herramienta&utm_content=abierta-click" target="_blank" rel="noopener">el software contable para tu despacho</a> y descarga <a href="https://siemprealdia.co/mexico/wp-content/uploads/sites/4/2026/11/Siempre-Al-Dia-Guia-cierre-contable-y-fiscal-2026-alegra-mexico.pptx.pdf" target="_blank" rel="noopener">la guía de cierre contable y fiscal 2026 (PDF)</a>.</p>')
+
 
 
 def parrafo(i):
@@ -161,6 +165,8 @@ DRAFT = {
                 "url": "https://siemprealdia.co/mexico/herramientas/kit-de-migracion-contable-mexico/"},
 }
 
+DRAFT["html"] = DRAFT["html"] + _ENLACES
+
 CASOS = [
     ("sin entradilla", lambda d: d.update(html=d["html"].replace(' class="tip-entrada"', "")),
      "entradilla"),
@@ -222,3 +228,11 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+# El control debe llevar los enlaces del estándar (herramienta + descargable). Se envuelve el
+# constructor en vez de editarlo: así la prueba no depende de cómo arme el HTML por dentro.
+_ENLACES_CTRL = True
+if "construir" in globals():
+    _construir_orig = construir
+    def construir():
+        return _construir_orig() + _ENLACES
