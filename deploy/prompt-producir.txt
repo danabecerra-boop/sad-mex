@@ -138,3 +138,10 @@ En temporada de cierre (octubre a enero) estas piezas van PRIMERO: es lo que el 
 2025»), hay que cambiarlas al año en curso o quitarlas. En la conciliación contable-fiscal de
 México quedó la etiqueta «cierre fiscal 2025» después de actualizar el artículo a 2026 (medido el
 01-12-2026): el cuerpo estaba bien pero la etiqueta delataba la versión vieja.
+
+(CADENCIA: UNA PIEZA POR CORRIDA) Esta corrida produce **un solo artículo** y termina. Aunque
+queden tareas de temporada pendientes, no encadenes una segunda: el día tiene dos turnos (mañana y
+tarde) y el cupo son **dos piezas al día en total**. Medido el 01-12-2026: una instrucción de la
+owner para «actualizar el cierre» se interpretó como una lista y salieron dos artículos en la misma
+corrida; el resultado era correcto, el reparto no. Si al terminar la pieza el cupo del día ya está
+cumplido, avisa y para.
