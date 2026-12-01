@@ -95,7 +95,10 @@ def sitemap_posts():
 
 def posts_wp(env):
     out, page = [], 1
-    while page <= 12:
+    # El tope de 12 páginas (1.200 posts) dejaba invisibles los artículos viejos: los de cierre
+    # contable de 2025 de México nunca entraban al plan y por eso seguían sin actualizar el 30-11-2026.
+    # Se pagina hasta agotar el archivo; el tope de 60 es solo una red contra un bucle infinito.
+    while page <= 60:
         try:
             b = wp_get(env, f"posts?per_page=100&page={page}&status=publish,draft"
                               "&_fields=id,slug,link,title,date,modified,status,content,categories,tags")
@@ -529,6 +532,50 @@ def decidir():
         txt = strip_tags(crudo)
         sesiones = ga4.get(slug, 0)
         ev, razones, urgencia = [], [], None
+        # --- señal: TEMPORADA / ACTUALIDAD ------------------------------------------------
+        # El planificador no distinguía lo que caduca de lo que ya pasó: en diciembre proponía
+        # «obligaciones fiscales de abril» y dejaba en el fondo el cierre contable y fiscal, que es
+        # lo que el cliente busca hoy. Instrucción de la owner (30-11-2026): priorizar actualidad y
+        # tendencia (cierre, calendario, vencimientos del mes), no declaraciones ya vencidas.
+        temporada, motivo_temporada, obsoleta_por_fecha = False, None, False
+        _tit = strip_tags(titulo)
+        _m_anio = re.search("(?<![0-9])20[0-9]{2}(?![0-9])", _tit)
+        _anio_hoy = datetime.now().year
+        _mes_hoy = datetime.now().month
+        _MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6,
+                  "julio": 7, "agosto": 8, "septiembre": 9, "setiembre": 9, "octubre": 10,
+                  "noviembre": 11, "diciembre": 12}
+        _m_mes = re.search("(?<![a-z])(" + "|".join(_MESES) + ")(?![a-z])", _tit.lower())
+        _anio_viejo = bool(_m_anio and int(_m_anio.group(0)) < _anio_hoy)
+        if _anio_viejo:
+            ev.append({"senal": "anio_viejo_en_titulo", "valor": int(_m_anio.group(0)),
+                       "anio_actual": _anio_hoy})
+            razones.append(f"el título dice {_m_anio.group(0)} y estamos en {_anio_hoy}: "
+                           f"la pieza se lee como vencida")
+            urgencia = urgencia or "ALTA"
+        if _m_mes:
+            _mes_tit = _MESES[_m_mes.group(1)]
+            _delta = (_mes_tit - _mes_hoy) % 12
+            if _delta == 0:
+                temporada, motivo_temporada = True, f"mes en curso ({_m_mes.group(1)})"
+            elif _delta == 1:
+                temporada, motivo_temporada = True, f"mes próximo ({_m_mes.group(1)})"
+            elif _delta >= 7:
+                obsoleta_por_fecha = True
+                razones.append(f"habla de {_m_mes.group(1)} y ese mes ya pasó: "
+                               f"no se produce hasta que vuelva la temporada")
+        if re.search(r"cierre|precierre|pre-cierre|conciliaci[oó]n|calendario|vencimientos|"
+                     r"obligaciones fiscales|declaraci[oó]n anual", _tit, re.I):
+            if (not obsoleta_por_fecha) and (_mes_hoy in (10, 11, 12, 1) or _anio_viejo):
+                temporada, motivo_temporada = True, (motivo_temporada or
+                                                     "temporada de cierre y calendario")
+                ev.append({"senal": "temporada_cierre", "mes": _mes_hoy})
+                razones.append("temporada de cierre, calendario y vencimientos: es lo que el "
+                               "cliente busca hoy, va antes que cualquier actualización")
+        if temporada:
+            urgencia = "ALTA"
+
+        temporada_cierre = False
 
         # --- señal: año en el slug  → REDIRIGIR
         if anio_en_slug(slug) and not slug.startswith("salario-minimo"):
@@ -538,6 +585,26 @@ def decidir():
                        "slug_propuesto": perenne})
             razones.append(f"URL con el año {anio} → queda obsoleta el 1 de enero y pierde el link juice")
             urgencia = "ALTA"
+
+        # --- señal: año VIEJO en el título → ACTUALIZAR (el slug no lo delata) ----------
+        # Los artículos de cierre contable y fiscal de México viven sin año en la URL, así que la
+        # señal de `anio_en_slug` no los ve: seguían en 2025 y el planificador los ignoraba. La
+        # pieza que dice «cierre 2025» en noviembre de 2026 se lee como vencida y pierde el clic
+        # contra el competidor que ya publicó la de 2026.
+        m_anio_t = re.search(r"\b(20\d{2})\b", strip_tags(titulo))
+        if m_anio_t:
+            anio_t = int(m_anio_t.group(1))
+            anio_hoy = datetime.now().year
+            if anio_t < anio_hoy:
+                ev.append({"senal": "anio_viejo_en_titulo", "valor": anio_t, "anio_actual": anio_hoy})
+                razones.append(f"el título dice {anio_t} y estamos en {anio_hoy}: "
+                               f"la pieza se lee como vencida")
+                urgencia = "ALTA"
+                if re.search(r"cierre|conciliaci[oó]n|precierre|pre-cierre|anual", titulo, re.I)                         and datetime.now().month in (10, 11, 12, 1):
+                    temporada_cierre = True
+                    ev.append({"senal": "temporada_cierre", "mes": datetime.now().month})
+                    razones.append("temporada de cierre contable y fiscal: es lo que el "
+                                   "cliente busca hoy, va antes que cualquier actualización")
 
         # --- señal: nomenclatura de OTRO país en un artículo dominicano → ACTUALIZAR
         if txt:
@@ -607,6 +674,7 @@ def decidir():
             "slug": slug,
             "titulo": strip_tags(titulo)[:110],
             "wp_post_id": p.get("id"),
+            "temporada": temporada, "motivo_temporada": motivo_temporada, "obsoleta_por_fecha": obsoleta_por_fecha,
             # Campos que el productor necesita y que antes no viajaban en la tarea:
             # categoría real del post vivo, cluster derivado y el tamaño que hay que superar.
             "categoria_id": (p.get("categories") or [None])[0],
@@ -787,6 +855,12 @@ def decidir():
             return 1
         if cola.startswith("Cola 1"):
             return 2
+        if t.get("temporada_cierre"):
+            return 1
+        if t.get("temporada"):
+            return 1
+        if t.get("obsoleta_por_fecha"):
+            return 5
         if cola.startswith("Cola 2"):
             return 3
         return 4
@@ -914,7 +988,7 @@ def decidir():
         "slug_sugerido", "titulo", "keyword_principal", "contexto", "brief", "tipo",
         "con_plazo", "al_frente", "peso", "impacto", "orden_seo", "prioridad",
         "wp_post_id", "url_canonica", "url", "categoria_id", "palabras_original", "gsc",
-        "potencial_clics_mes", "razones",
+        "potencial_clics_mes", "razones", "temporada", "motivo_temporada", "obsoleta_por_fecha",
     )
 
     def _adelgazar(t):

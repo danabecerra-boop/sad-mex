@@ -126,3 +126,11 @@ tema de la pieza. No es un banner: es una seccion con H2, un pedido copiable y e
    utm_content=abierta-click.
 4. Deja claro que la determinacion de bases, tarifas y obligaciones sigue siendo del contador.
 5. Una vez por articulo, antes de «Articulos relacionados».
+
+(AÑO VENCIDO EN EL TÍTULO) Si la tarea trae `temporada_cierre: true` o el título dice un año
+anterior al actual, la pieza se reescribe COMPLETA para el año en curso: título y meta con el año
+nuevo, tasas, topes, formularios, plazos y RMF vigentes, ejemplos recalculados con las cifras del
+año. El slug NO se toca (una URL que ya rankea no se cambia): se conserva el ID y la canónica.
+No basta con cambiar el año en el título: si el cuerpo sigue con las cifras viejas, la pieza es
+falsa. Verifica cada cifra contra el archivo normativo antes de escribirla.
+En temporada de cierre (octubre a enero) estas piezas van PRIMERO: es lo que el cliente busca hoy.

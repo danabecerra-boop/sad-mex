@@ -99,7 +99,8 @@ def revisar(draft):
     # --- 3. estructura del manual -----------------------------------------------------
     n_h2 = len(re.findall(r"<h2[^>]*>", html, re.I))
     n_h3 = len(re.findall(r"<h3[^>]*>", html, re.I))
-    C(12 <= n_h2 <= 26, f"{n_h2} H2: fuera del rango del portal (14–22; mediana 19)")
+    C(12 <= n_h2, f"{n_h2} H2: el portal va de 14 (p25) a 22 (p75); por debajo de 12 no se cubre "
+                  f"el tema y arriba no hay techo")
     C(bool(re.search(r"tip-entrada", html, re.I)), "falta la entradilla con clase `tip-entrada`")
     C(bool(re.search(r"respuestas?\s+r[áa]pidas?", bajo)), "falta el bloque de respuestas rápidas")
     C(bool(re.search(r"<table", html, re.I)), "no hay tabla (97 % de las piezas tiene al menos una)")
@@ -209,7 +210,10 @@ def revisar(draft):
       "el recurso no tiene URL verificada ni nota que explique por qué no aplica")
 
     # --- 10. longitudes y forma -------------------------------------------------------
-    I(2600 <= palabras <= 4600, f"{palabras} palabras: el portal va de 2.929 (p25) a 4.068 (p75)")
+    # Sin techo: la extensión sale del tema (decisión de la owner, 30-11-2026). El piso es el del
+    # portal; arriba no hay límite y lo que se castiga es el relleno, no la profundidad.
+    I(palabras >= 2600, f"{palabras} palabras: por debajo de 2.929 (p25 del portal) no alcanza "
+                        f"la profundidad del estándar")
     faqs = draft.get("faqs") or []
     I(4 <= len(faqs) <= 8, f"{len(faqs)} pregunta(s) frecuente(s): el manual pide 4 a 8")
     I(n_h3 >= 2, "no hay H3: falta desarrollo en dos niveles")
