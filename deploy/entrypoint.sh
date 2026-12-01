@@ -146,3 +146,29 @@ fi
 # --- 5. s6 ---------------------------------------------------------------------------------
 log "arrancando el árbol de supervisión"
 exec /init /opt/hermes/docker/main-wrapper.sh "$@"
+
+# --- 4. sincronizar el prompt de los jobs que ya existen ------------------------------------
+# `hermes cron create` guarda el prompt DENTRO del job, y ese registro vive en /opt/data (volumen):
+# sobrevive a los redeploys. Consecuencia medida en SAD COL el 21-11-2026: cambiar
+# deploy/prompt-producir.txt en el repo NO cambiaba lo que el agente leía, y dos corridas seguidas
+# siguieron con las reglas viejas. Aquí se reescribe el prompt de cada job desde su archivo, en
+# cada arranque. Es idempotente y no toca horarios ni skills.
+sincronizar_prompt() {
+  nombre="$1"; archivo="$2"
+  [ -f "$archivo" ] || return 0
+  id=$(hermes cron list 2>/dev/null | awk -v n="$nombre" '
+        /^[[:space:]]*[0-9a-f]{12}[[:space:]]+\[/ { id=$1 }
+        /Name:/ { if ($2==n) print id }' | head -1)
+  if [ -n "$id" ]; then
+    if hermes cron edit "$id" --prompt "$(cat "$archivo")" >/dev/null 2>&1; then
+      log "prompt sincronizado: $nombre"
+    else
+      log "AVISO: no se pudo sincronizar el prompt de $nombre"
+    fi
+  fi
+}
+
+sincronizar_prompt "sad-mex-producir"   "$SAD_MEX_HOME/deploy/prompt-producir.txt"
+sincronizar_prompt "sad-mex-plan"       "$SAD_MEX_HOME/deploy/prompt-plan.txt"
+sincronizar_prompt "sad-mex-auditor"    "$SAD_MEX_HOME/deploy/prompt-auditor.txt"
+sincronizar_prompt "sad-mex-radar"      "$SAD_MEX_HOME/deploy/prompt-radar.txt"
