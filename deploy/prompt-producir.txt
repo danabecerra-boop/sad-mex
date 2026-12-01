@@ -145,3 +145,10 @@ tarde) y el cupo son **dos piezas al día en total**. Medido el 01-12-2026: una 
 owner para «actualizar el cierre» se interpretó como una lista y salieron dos artículos en la misma
 corrida; el resultado era correcto, el reparto no. Si al terminar la pieza el cupo del día ya está
 cumplido, avisa y para.
+
+(PROFUNDIDAD SIN TECHO) La extensión sale del tema, no de una cuota. Escribe hasta que el contador
+tenga TODO lo que necesita para resolver el caso sin abrir otra pestaña: reglas, excepciones,
+plazos, topes, cálculos con cifras vigentes, ejemplos numéricos, qué pasa si se equivoca y cómo se
+corrige. Si son 6.000 u 8.000 palabras, se escriben: el QA ya no tiene máximo y no se pierde por
+extensión. Lo que sí se castiga es el relleno: párrafo que no aporta un dato, un ejemplo, una regla
+o una advertencia se borra. Prohibido cortar un tema a medias para «quedar dentro del rango».
