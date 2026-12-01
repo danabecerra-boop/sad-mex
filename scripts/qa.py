@@ -224,6 +224,26 @@ def revisar(draft):
         C(not dup, f"{len(dup)} etiqueta(s) con `class` duplicado: HTML inválido")
     I(not re.search(r"<script|iframe", html, re.I), "el artículo incluye script o iframe")
 
+    # --- 10c. bloque de Alegra Bot (promoción con uso real) ----------------------------
+    # Estándar medido en el portal (30-11-2026): los artículos enseñan a usar Alegra Bot con un
+    # pedido copiable y enlazan al agente con la UTM del bloque del país.
+    pais = (draft.get("pais") or os.environ.get("SAD_PAIS") or "mex").lower()[:3]
+    prefijo = {"col": "col", "mex": "mex", "dom": "dom"}.get(pais, pais)
+    C(bool(re.search(r"(?is)<h2[^>]*>(?:(?!</h2>).)*alegra\s*bot(?:(?!</h2>).)*</h2>", html)),
+      "falta el bloque de Alegra Bot: el estándar pide enseñar al usuario a usarlo, "
+      "con un H2 que pregunte cómo le ayuda en este tema")
+    C(f"utm_campaign={prefijo}_allpmkt-agente-ia-alegra-global_agente" in html.replace("&amp;", "&"),
+      f"el enlace a Alegra Bot no lleva la UTM del bloque de agente "
+      f"({prefijo}_allpmkt-agente-ia-alegra-global_agente)")
+    C("utm_term=bloque-agente" in html.replace("&amp;", "&"),
+      "la UTM del bloque no lleva utm_term=bloque-agente")
+    C("sad-agente-modulo" in html,
+      "falta el módulo `sad-agente-modulo` (tarjeta con pedido copiable y CTA)")
+    I("sad-agente-prompt" in html or "Prueba este pedido" in html,
+      "el módulo no trae un pedido de ejemplo que el usuario pueda copiar")
+    C("responsabilidad del contador" in bajo,
+      "el bloque no deja claro que la determinación tributaria sigue siendo del contador")
+
     # --- 11. taxonomía ----------------------------------------------------------------
     tax = cargar("taxonomias.json", {}) or {}
     cats = {c["id"] for c in (tax.get("categorias") or [])}

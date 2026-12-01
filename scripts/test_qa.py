@@ -116,6 +116,14 @@ def construir():
                    f'<h3>¿Pregunta {i} sobre el CFDI 4.0?</h3>', '<!-- /wp:heading -->',
                    '<!-- wp:paragraph -->', parrafo(f"respuesta {i}"), '<!-- /wp:paragraph -->']
 
+    # Bloque de Alegra Bot (estándar del portal, 30-11-2026): se genera con el mismo script que
+    # usa el productor para que la prueba no dependa de un HTML escrito a mano.
+    import bloque_alegra_bot as _bot
+    partes.append(_bot.generar("mex", "obligaciones-fiscales",
+        "¿Cómo puede ayudarte Alegra Bot a preparar las obligaciones del periodo?",
+        "¿Tienes el cierre del mes bajo control?",
+        "Analiza los registros del periodo y señala las diferencias que debo revisar antes de "
+        "declarar. No determines impuestos: entrégame una tabla de hallazgos y preguntas."))
     partes += ['<!-- wp:heading -->', '<h2>Artículos relacionados</h2>', '<!-- /wp:heading -->',
                '<!-- wp:paragraph -->',
                '<p>Revisa <a href="https://siemprealdia.co/mexico/fiscal/constancia-de-situacion-fiscal-csf/">la constancia de situación fiscal</a>, '

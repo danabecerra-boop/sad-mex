@@ -112,3 +112,17 @@ Devuelve maximo 15 lineas: tarea, cola de origen, keyword, semaforo QA, afirmaci
     Con: el numero o nombre de la norma, si quedo PUBLICADA (con el enlace) o EN BORRADOR, el semaforo, y si quedo en borrador, por que — en una linea. Maximo 6 lineas.
 
   · Si la tarea era de Cola 0, Cola 2 o Cola 3 (paretos, refrescos, huecos de keyword): NO mandes nada. Es trabajo de rutina y Dana ya pidio no recibir un aviso por cada pieza.
+
+(BLOQUE ALEGRA BOT · OBLIGATORIO) Todo articulo lleva un bloque que ENSEÑA a usar Alegra Bot en el
+tema de la pieza. No es un banner: es una seccion con H2, un pedido copiable y el enlace al agente.
+1. Generalo con el script: `bin/py scripts/bloque_alegra_bot.py --pais mex --articulo <slug>
+   --h2 "¿Cómo puede ayudarte Alegra Bot a <lo de ESTE articulo>?" --headline "<pregunta corta>"
+   --prompt "<pedido real>"`. No lo escribas a mano.
+2. El pedido habla del tema del articulo y se pega tal cual en Alegra Bot: analizar datos del
+   periodo, comparar contra el resumen contable, devolver tabla de hallazgos y NO determinar
+   impuestos.
+3. El CTA lleva la UTM del bloque: utm_source=siempre_al_dia · utm_medium=referral ·
+   utm_campaign=mex_allpmkt-agente-ia-alegra-global_agente · utm_term=bloque-agente ·
+   utm_content=abierta-click.
+4. Deja claro que la determinacion de bases, tarifas y obligaciones sigue siendo del contador.
+5. Una vez por articulo, antes de «Articulos relacionados».

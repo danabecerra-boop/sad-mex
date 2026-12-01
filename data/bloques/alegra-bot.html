@@ -1,0 +1,101 @@
+<!-- BLOQUE ALEGRA BOT — plantilla medida en el portal el 30-11-2026.
+     Se rellena con scripts/bloque_alegra_bot.py; no se edita a mano dentro de los artículos.
+     Reglas del bloque:
+       · El H2 pregunta cómo ayuda Alegra Bot a resolver LO DE ESTE ARTÍCULO (no genérico).
+       · Un párrafo explica qué hace y otro deja claro que la decisión tributaria es del contador.
+       · El módulo trae un PEDIDO de ejemplo copiable, la lista de qué aporta y qué revisa el contador.
+       · El CTA lleva SIEMPRE la UTM del bloque de agente del país.
+-->
+<h2 class="wp-block-heading">{{H2}}</h2>
+
+<p class="wp-block-paragraph">{{CONTEXTO_1}}</p>
+
+<p class="wp-block-paragraph"><strong><a href="{{CTA_URL}}" target="_blank" rel="noreferrer noopener">Alegra Bot</a>, el asistente con inteligencia artificial de Alegra</strong>, {{CONTEXTO_2}}</p>
+
+<p class="wp-block-paragraph">{{CONTEXTO_3}} La determinación de bases, tarifas y obligaciones tributarias sigue siendo responsabilidad del contador.</p>
+
+<section
+  id="{{ID_MODULO}}"
+  class="sad-agente-modulo"
+  data-pais="{{PAIS_ATRIBUTO}}"
+  data-articulo="{{ARTICULO}}"
+  style="font-family:Inter,Arial,sans-serif;border:1px solid #CFF2F1;border-radius:16px;overflow:hidden;margin:28px 0;background:white;color:#18283F;">
+
+  <div style="background:#18283F;padding:28px 25px;color:white;">
+    <p style="color:#00D6BC;font-family:Lexend,Arial,sans-serif;font-weight:800;font-size:12px;letter-spacing:1px;margin:0 0 13px;">
+      ALEGRA BOT · IA PARA CONTADORES
+    </p>
+
+    <p style="font-family:Lexend,Arial,sans-serif;font-size:25px;line-height:1.3;font-weight:800;margin:0 0 13px;color:white;">
+      {{HEADLINE}}
+    </p>
+
+    <p style="color:#E2E8F0;line-height:1.65;margin:0;">
+      {{SUBTITULO}}
+    </p>
+  </div>
+
+  <div style="padding:24px;">
+
+    <div style="background:#F8FAFC;border:1px solid #CFF2F1;border-left:4px solid #00D6BC;border-radius:10px;padding:20px;margin-bottom:18px;">
+
+      <p style="font-family:Lexend,Arial,sans-serif;font-weight:800;margin:0 0 10px;">
+        Prueba este pedido en Alegra Bot
+      </p>
+
+      <p class="sad-agente-prompt" style="font-size:14px;line-height:1.75;color:#334155;margin:0 0 14px;">
+        {{PROMPT}}
+      </p>
+
+      <button
+        class="sad-agente-copy"
+        type="button"
+        style="background:white;color:#18283F;border:1px solid #18283F;border-radius:8px;padding:10px 16px;font-weight:700;font-family:Lexend,Arial,sans-serif;cursor:pointer;">
+        Copiar pedido
+      </button>
+
+      <p class="sad-agente-copy-status" aria-live="polite" style="font-size:12px;color:#334155;margin:9px 0 0;"></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+
+      <div style="background:#F8FAFC;border:1px solid #CFF2F1;border-radius:10px;padding:19px;">
+        <p style="font-family:Lexend,Arial,sans-serif;font-weight:800;margin:0 0 12px;">
+          Qué puede aportar Alegra Bot
+        </p>
+        <ul style="padding-left:19px;margin:0;line-height:1.75;color:#334155;">
+          <li>Explorar los registros disponibles del periodo.</li>
+          <li>Resumir ingresos, compras y gastos consultables.</li>
+          <li>Señalar movimientos que requieren revisión.</li>
+          <li>Organizar hallazgos y preguntas para el cierre.</li>
+        </ul>
+      </div>
+
+      <div style="background:#F8FAFC;border:1px solid #CFF2F1;border-radius:10px;padding:19px;">
+        <p style="font-family:Lexend,Arial,sans-serif;font-weight:800;margin:0 0 12px;">
+          Qué debes revisar tú
+        </p>
+        <ul style="padding-left:19px;margin:0;line-height:1.75;color:#334155;">
+          <li>Determinar las obligaciones y fechas del NIT.</li>
+          <li>Validar bases y tarifas tributarias.</li>
+          <li>Conciliar los registros con los soportes fiscales.</li>
+          <li>Preparar, presentar y pagar las declaraciones.</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:23px;">
+
+      <a class="sad-agente-cta" href="{{CTA_URL}}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#00D6BC;color:#18283F;text-decoration:none;font-family:Lexend,Arial,sans-serif;font-weight:800;border-radius:9px;padding:14px 21px;line-height:1.5;">
+        Conoce Alegra Bot y solicita acceso →
+      </a>
+
+    </div>
+
+    <p style="font-size:12px;color:#334155;line-height:1.6;margin:19px 0 0;text-align:center;">
+      Alegra Bot trabaja con la información disponible en Alegra y puede cometer errores. Revisa los cálculos y conclusiones. Este análisis no sustituye la determinación de impuestos, la validación de la {{AUTORIDAD}} ni la presentación de declaraciones. El acceso y las funcionalidades están sujetos a disponibilidad y habilitación.
+    </p>
+
+  </div>
+</section>
