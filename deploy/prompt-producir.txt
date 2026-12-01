@@ -134,3 +134,7 @@ año. El slug NO se toca (una URL que ya rankea no se cambia): se conserva el ID
 No basta con cambiar el año en el título: si el cuerpo sigue con las cifras viejas, la pieza es
 falsa. Verifica cada cifra contra el archivo normativo antes de escribirla.
 En temporada de cierre (octubre a enero) estas piezas van PRIMERO: es lo que el cliente busca hoy.
+(ETIQUETAS CON AÑO) Si la pieza lleva etiquetas con año («cierre fiscal 2025», «obligaciones
+2025»), hay que cambiarlas al año en curso o quitarlas. En la conciliación contable-fiscal de
+México quedó la etiqueta «cierre fiscal 2025» después de actualizar el artículo a 2026 (medido el
+01-12-2026): el cuerpo estaba bien pero la etiqueta delataba la versión vieja.
