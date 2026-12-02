@@ -85,8 +85,8 @@ def main():
             continue
         leidos += 1
         pais = (data.get("pais") or "dom").lower()
-        if pais not in ("dom", "mexico", "rd"):
-            rechazados.append((nombre, f"país {pais!r} — este agente solo produce para DOM"))
+        if pais not in ("mex", "mx", "mexico", "méxico"):
+            rechazados.append((nombre, f"país {pais!r} — este agente solo produce para México"))
             continue
         for t in (data.get("tareas") or []):
             if not str(t.get("url_fuente") or "").startswith("http"):

@@ -1,0 +1,37 @@
+{
+  "origen": "owner",
+  "pais": "mex",
+  "detectado": "2026-12-01T12:00:00-04:00",
+  "tareas": [
+    {
+      "titulo": "Simulador SAT para la declaración anual 2026 de personas morales",
+      "norma": "Comunicado SAT del 1 de diciembre de 2026 (simulador anual 2026)",
+      "url_fuente": "https://expansion.mx/economia/2026/12/01/simulador-sat-empresas-declaracion-2026-personas-morales",
+      "fecha_norma": "2026-12-01",
+      "accion_sugerida": "crear",
+      "urgencia": "ALTA",
+      "url_objetivo": "https://siemprealdia.co/mexico/fiscal/simulador-del-sat-para-declaracion-anual-de-personas-morales/",
+      "resumen": "La guia sigue en el ejercicio 2025. El SAT habilito el simulador de la anual 2026 el 1-dic-2026 y esta disponible hasta el 31-dic-2026; aplica a Regimen General, RESICO y agropecuario. La anual del ejercicio 2026 se presenta del 1-ene al 31-mar-2027. Reescribir toda la pieza al ejercicio 2026 (precarga, fechas, plazos de actualizacion 24-72 h y 24-48 h) y conservar el slug."
+    },
+    {
+      "titulo": "Declaración anual de personas morales 2026: cálculo, plazos y precarga del SAT",
+      "norma": "Art. 9 LISR (ejercicio 2026, vencimiento 31-03-2027)",
+      "url_fuente": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LISR.pdf",
+      "fecha_norma": "2026-12-01",
+      "accion_sugerida": "crear",
+      "urgencia": "ALTA",
+      "url_objetivo": "https://siemprealdia.co/mexico/fiscal/declaracion-anual-de-personas-morales/",
+      "resumen": "Cita todavia el ejercicio 2025 y el vencimiento del 31-mar-2026. Actualizar a ejercicio 2026 con vencimiento 31-mar-2027, plazos especiales del ejercicio 2026 y enlace al simulador del SAT vigente."
+    },
+    {
+      "titulo": "RESICO personas fisicas 2027: nuevo tope de 5 millones y tarifas",
+      "norma": "Decreto que reforma la LISR, DOF 13-11-2026 (arts. 113-E y 206)",
+      "url_fuente": "https://www.dof.gob.mx/",
+      "fecha_norma": "2026-11-13",
+      "accion_sugerida": "actualizar",
+      "urgencia": "ALTA",
+      "url_objetivo": "https://siemprealdia.co/mexico/fiscal/regimen-simplificado-de-confianza-de-personas-fisicas/",
+      "resumen": "La pagina de RESICO de personas fisicas sigue citando solo el tope de $3.500.000 sin avisar del cambio. Con la reforma vigente desde 2027 el tope sube a $5.000.000 (art. 113-E) y la tarifa anual llega a 2,5 % hasta $5.000.000; en personas morales el tope va de 35 a 50 millones y el regimen pasa a ser opcional. Anadir el aviso y actualizar las tablas."
+    }
+  ]
+}

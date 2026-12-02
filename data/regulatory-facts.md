@@ -110,3 +110,21 @@ Verificado el **2026-10-29** leyendo las fichas del SAT (no se transcribe nada d
 | INFONAVIT | Aportaciones y parámetros | https://portalmxin.infonavit.org.mx/ |
 | INEGI | UMA, INPC y datos oficiales | https://www.inegi.org.mx/ |
 | CONASAMI | Salarios mínimos | https://www.gob.mx/conasami |
+
+---
+
+## Actualizaciones verificadas — 01-12-2026
+
+- ✅ **Simulador de la declaración anual 2026 (personas morales).** El SAT lo habilitó el **1 de
+  diciembre de 2026** y está disponible **hasta el 31 de diciembre de 2026**. Aplica a Régimen
+  General, RESICO y Régimen de Actividades Agrícolas, Ganaderas, Silvícolas y Pesqueras. La
+  declaración anual del ejercicio 2026 se presenta **del 1 de enero al 31 de marzo de 2027**.
+  La precarga se actualiza 24-72 h después de una complementaria con saldo a cargo, y 24-48 h si el
+  saldo es cero. Fuente: SAT, comunicado del 01-12-2026 (cobertura: Expansión, 01-12-2026).
+- ✅ **Declaración anual de personas morales, ejercicio 2026:** vence el **31 de marzo de 2027**
+  (art. 9 LISR). Las fechas de 2025-2026 quedaron vencidas y no se citan.
+- ✅ **RESICO personas físicas, reforma vigente desde 2027 (DOF 13-11-2026):** el tope de ingresos
+  sube de **$3.500.000 a $5.000.000** (art. 113-E reformado); la tarifa anual llega a **2,5 % hasta
+  $5.000.000**. En personas morales el tope sube de **35 a 50 millones** (art. 206) y el régimen pasa
+  a ser **opcional**. Fuente: Decreto que reforma la LISR, DOF 13-11-2026 (circular técnica AMDA
+  44/DG/2026).
