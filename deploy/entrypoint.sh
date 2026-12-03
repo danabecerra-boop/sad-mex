@@ -17,6 +17,14 @@ export SAD_MEX_HOME
 
 log() { printf '[sad-mex] %s\n' "$*"; }
 
+# --- interruptor de pausa (PAUSA en la raíz del proyecto) ---------------------------------
+# Permite detener al agente sin tocar Coolify: si existe el archivo PAUSA, el contenedor
+# arranca pero no registra jobs ni ejecuta pipeline. Para reanudar, borrar el archivo.
+if [ -f "$SAD_mex_HOME/PAUSA" ]; then
+    log "PAUSA activa: $(head -1 "$SAD_mex_HOME/PAUSA" 2>/dev/null). El agente no trabaja."
+    exec sleep infinity
+fi
+
 . "$SAD_MEX_HOME/deploy/marca-arranque.sh" 2>/dev/null || true
 
 # --- 1. .env desde el entorno --------------------------------------------------------------
